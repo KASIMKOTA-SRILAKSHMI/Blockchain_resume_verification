@@ -1,0 +1,138 @@
+{% extends "base_user.html" %}
+{% block content %}
+
+<div class="container py-4" style="max-width:900px; margin:auto;">
+
+    <div class="ds-card-accent-top mb-4">
+        <div class="ds-card-body">
+            <h3 class="fw-bold mb-3" style="color:#1a1a1a;">Give Feedback</h3>
+
+            <form method="POST" id="feedbackForm">
+                {% csrf_token %}
+
+                <!-- Rating -->
+                <label class="form-label fw-semibold" style="color:#4a4a4a;">Your Rating</label>
+                <div class="star-rating mb-3">
+                    <span class="star" data-value="5">&#9733;</span>
+                    <span class="star" data-value="4">&#9733;</span>
+                    <span class="star" data-value="3">&#9733;</span>
+                    <span class="star" data-value="2">&#9733;</span>
+                    <span class="star" data-value="1">&#9733;</span>
+                </div>
+                <input type="hidden" name="rating" id="ratingInput">
+
+                <!-- Review -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="color:#4a4a4a;">Your Feedback</label>
+                    <textarea 
+                        name="review" 
+                        class="form-control shadow-sm" 
+                        rows="3" 
+                        placeholder="Write your feedback..."
+                        style="border-radius:10px; border:1px solid #e8e8e8;">
+                    </textarea>
+                </div>
+
+                <!-- Button -->
+                <button type="submit" 
+                        class="btn fw-semibold px-4 py-2"
+                        style="background:linear-gradient(90deg,#f4c430,#e9b720);
+                               border-radius:30px;
+                               color:#1a1a1a;">
+                    Submit Feedback
+                </button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<!-- ⭐ STAR RATING CSS -->
+<style>
+
+:root {
+    --accent: #f4c430;
+    --accent-dark: #e9b720;
+    --muted: #6b7280;
+    --text: #111;
+    --card-radius: 16px;
+    --card-shadow: 0 8px 26px rgba(15,23,42,0.06);
+    --card-shadow-hover: 0 16px 40px rgba(15,23,42,0.10);
+}
+
+/* The yellow TOP accent card */
+.ds-card-accent-top{
+    position: relative;
+    background: #ffffff;
+    border-radius: var(--card-radius);
+    border: 1px solid #f3f4f6;
+    box-shadow: var(--card-shadow);
+    transition: 0.28s ease;
+}
+.ds-card-accent-top::before{
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 24px;
+    right: 24px;
+    height: 6px;
+    background: linear-gradient(90deg,var(--accent),var(--accent-dark));
+    border-radius: 999px;
+}
+.ds-card-accent-top:hover{
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow-hover);
+}
+.ds-card-body{
+    padding: 40px 28px 28px 28px;
+}
+
+/* Star rating */
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    font-size: 2.2rem;
+    cursor: pointer;
+    gap: 6px;
+}
+.star-rating .star {
+    color: #d2d2d2;
+    transition: 0.2s ease;
+}
+.star-rating .star.selected,
+.star-rating .star.hover {
+    color: #f4c430;
+    text-shadow: 0px 2px 8px rgba(244,196,48,0.4);
+}
+
+/* Smooth textarea focus */
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(244,196,48,0.15);
+}
+
+</style>
+
+<!-- ⭐ STAR RATING JS -->
+<script>
+const stars = document.querySelectorAll('.star-rating .star');
+const ratingInput = document.getElementById('ratingInput');
+
+stars.forEach(star => {
+    star.addEventListener('mouseover', () => highlightStars(star.dataset.value));
+    star.addEventListener('mouseout', () => highlightStars(ratingInput.value));
+    star.addEventListener('click', () => {
+        ratingInput.value = star.dataset.value;
+        highlightStars(ratingInput.value);
+    });
+});
+
+function highlightStars(value) {
+    stars.forEach(star => {
+        if (star.dataset.value <= value) star.classList.add('selected');
+        else star.classList.remove('selected');
+    });
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends 'base_user.html' %}
+{% block content %}
+
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        background: #f4f6f8;
+        color: #333;
+    }
+
+    .verify-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 30px 40px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .verify-header {
+        border-bottom: 2px solid #e0e0e0;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+
+    .verify-header h3 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+        color: #222;
+    }
+
+    .resume-info p {
+        font-size: 15px;
+        margin: 5px 0;
+    }
+
+    .tx-card {
+        background: #f9f9f9;
+        border-left: 5px solid #f7de04ff;
+        padding: 15px 20px;
+        margin-top: 20px;
+        border-radius: 8px;
+    }
+
+    .tx-card h4 {
+        margin-top: 0;
+        font-size: 18px;
+        color: #333;
+    }
+
+    .tx-card p {
+        font-size: 14px;
+        margin: 4px 0;
+        color: #555;
+    }
+
+    .text-danger {
+        color: #d9534f;
+        font-weight: 600;
+    }
+
+    a.btn {
+        text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+        .verify-container {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="verify-container">
+    <div class="verify-header">
+        <h3>Blockchain Verification</h3>
+    </div>
+
+    <div class="resume-info">
+        <p><strong>Resume:</strong> {{ resume.fullName }}</p>
+        <p><strong>Resume ID:</strong> {{ resume.id }}</p>
+        <p><strong>TX Hash:</strong> {{ resume.blockchain_tx }}</p>
+    </div>
+
+    {% if tx_details %}
+        <div class="tx-card">
+            <h4>Transaction Details (Live)</h4>
+            <p><strong>From:</strong> {{ tx_details.from }}</p>
+            <p><strong>To:</strong> {{ tx_details.to }}</p>
+            <p><strong>Gas:</strong> {{ tx_details.gas }}</p>
+            <p><strong>Nonce:</strong> {{ tx_details.nonce }}</p>
+            <p><strong>Block:</strong> {{ tx_details.blockNumber }}</p>
+        </div>
+    {% else %}
+        <p class="text-danger">No blockchain data available. Ganache may be offline.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,444 @@
+{% extends 'base-main.html' %}
+{% load static %}
+
+{% block content %}
+
+
+  <!-- ======= Hero Section ======= -->
+  <section id="hero" class="hero">
+
+    <div class="info d-flex align-items-center">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-6 text-center">
+            <h2 data-aos="fade-down">Welcome to <span>Blockchain Resume Platform</span></h2>
+            <p data-aos="fade-up">
+              Create, share, and verify digital resumes securely on the blockchain. 
+              Employers can instantly authenticate your qualifications, work experience, 
+              and skills, ensuring a trusted and tamper-proof hiring process.
+            </p>
+            <a data-aos="fade-up" data-aos-delay="200" href="#get-started" class="btn-get-started">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="hero-carousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+
+      <div class="carousel-item active" style="background-image: url('{% static "main/img/hero-carousel/3.jpg" %}')"></div>
+<div class="carousel-item" style="background-image: url('{% static "main/img/hero-carousel/2.jpg" %}')"></div>
+<div class="carousel-item" style="background-image: url('{% static "main/img/hero-carousel/3.jpg" %}')"></div>
+<div class="carousel-item" style="background-image: url('{% static "main/img/hero-carousel/4.jpg" %}')"></div>
+<div class="carousel-item" style="background-image: url('{% static "main/img/hero-carousel/5.jpg" %}')"></div>
+
+      <a class="carousel-control-prev" href="#hero-carousel" role="button" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bi bi-chevron-left" aria-hidden="true"></span>
+      </a>
+
+      <a class="carousel-control-next" href="#hero-carousel" role="button" data-bs-slide="next">
+        <span class="carousel-control-next-icon bi bi-chevron-right" aria-hidden="true"></span>
+      </a>
+
+    </div>
+
+  </section><!-- End Hero Section -->
+
+  <main id="main">
+
+    <!-- ======= Get Started Section ======= -->
+    {% comment %} <section id="get-started" class="get-started section-bg">
+      <div class="container">
+
+        <div class="row justify-content-between gy-4">
+
+          <div class="col-lg-6 d-flex align-items-center" data-aos="fade-up">
+            <div class="content">
+             <h3>Secure and Verified Digital Resumes</h3>
+              <p>
+                Store your qualifications, work experience, and skills on the blockchain, 
+                ensuring they are authentic and tamper-proof. Share your resume with 
+                employers confidently, knowing your credentials can be verified in real-time.
+              </p>
+              <p>
+                Update your profile anytime and keep your achievements up-to-date. 
+                Employers can access accurate, trustworthy information instantly, 
+                making the hiring process faster and more reliable.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-5" data-aos="fade">
+            <form action="forms/quote.php" method="post" class="php-email-form">
+              <h3>Get a quote</h3>
+              <p>Vel nobis odio laboriosam et hic voluptatem. Inventore vitae totam. Rerum repellendus enim linead sero
+                park flows.</p>
+              <div class="row gy-3">
+
+                <div class="col-md-12">
+                  <input type="text" name="name" class="form-control" placeholder="Name" required>
+                </div>
+
+                <div class="col-md-12 ">
+                  <input type="email" class="form-control" name="email" placeholder="Email" required>
+                </div>
+
+                <div class="col-md-12">
+                  <input type="text" class="form-control" name="phone" placeholder="Phone" required>
+                </div>
+
+                <div class="col-md-12">
+                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
+                </div>
+
+                <div class="col-md-12 text-center">
+                  <div class="loading">Loading</div>
+                  <div class="error-message"></div>
+                  <div class="sent-message">Your quote request has been sent successfully. Thank you!</div>
+
+                  <button type="submit">Get a quote</button>
+                </div>
+
+              </div>
+            </form>
+          </div><!-- End Quote Form -->
+
+        </div>
+
+      </div>
+    </section><!-- End Get Started Section --> {% endcomment %}
+
+    <!-- ======= Constructions Section ======= -->
+    <section id="constructions" class="constructions">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Platform Features</h2>
+           <p>Secure, transparent, and verifiable digital resumes for job seekers and employers.</p>
+        </div>
+
+        <div class="row gy-4">
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-item">
+              <div class="row">
+                <div class="col-xl-5">
+                  <div class="card-bg" style="background-image: url('{% static "main/img/resume-1.jpg" %}');"></div>
+                </div>
+                <div class="col-xl-7 d-flex align-items-center">
+                  <div class="card-body">
+                    <h4 class="card-title">Immutable Resume Storage</h4>
+                <p>All resume details are recorded on the blockchain, ensuring tamper-proof and secure storage of your qualifications and experience.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!-- End Card Item -->
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-item">
+              <div class="row">
+                <div class="col-xl-5">
+                  <div class="card-bg" style="background-image: url('{% static "main/img/resume-2.jpg" %}');"></div>
+
+                </div>
+                <div class="col-xl-7 d-flex align-items-center">
+                  <div class="card-body">
+                    <h4 class="card-title">Real-Time Verification</h4>
+                <p>Employers can instantly verify your credentials, skills, and work history, reducing hiring time and increasing trust.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!-- End Card Item -->
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="card-item">
+              <div class="row">
+                <div class="col-xl-5">
+                  <div class="card-bg" style="background-image: url('{% static "main/img/resume-3.jpg" %}');"></div>
+                </div>
+                <div class="col-xl-7 d-flex align-items-center">
+                  <div class="card-body">
+                    <h4 class="card-title">Easy Resume Sharing</h4>
+                <p>Generate secure links or QR codes to share your blockchain-verified resume with potential employers effortlessly.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!-- End Card Item -->
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="card-item">
+              <div class="row">
+                <div class="col-xl-5">
+                  <div class="card-bg" style="background-image: url('{% static "main/img/resume-4.jpg" %}');"></div>
+
+                </div>
+                <div class="col-xl-7 d-flex align-items-center">
+                  <div class="card-body">
+                     <h4 class="card-title">Real-Time Updates</h4>
+                <p>Update your skills, work experience, or certifications anytime, and the blockchain ensures the changes are instantly verifiable.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!-- End Card Item -->
+
+        </div>
+
+      </div>
+    </section><!-- End Constructions Section -->
+
+    <!-- ======= Services Section ======= -->
+    <!-- ======= Services Section ======= -->
+<section id="services" class="services section-bg">
+  <div class="container" data-aos="fade-up">
+
+    <div class="section-header">
+      <h2>Services</h2>
+      <p>Empowering job seekers and employers with secure, verifiable, and transparent digital resumes.</p>
+    </div>
+
+    <div class="row gy-4">
+
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-item position-relative">
+          <div class="icon">
+            <i class="fa-solid fa-file-circle-check"></i>
+          </div>
+          <h3>Blockchain Resume Storage</h3>
+          <p>Store your resume on the blockchain for tamper-proof and secure records of your qualifications and work history.</p>
+          <a href="#" class="readmore stretched-link">Learn more <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div><!-- End Service Item -->
+
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-item position-relative">
+          <div class="icon">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <h3>Instant Verification</h3>
+          <p>Employers can verify your credentials in real-time, reducing fraud and improving trust in the hiring process.</p>
+          <a href="#" class="readmore stretched-link">Learn more <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div><!-- End Service Item -->
+
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-item position-relative">
+          <div class="icon">
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+          <h3>Secure Resume Sharing</h3>
+          <p>Share your blockchain-verified resume with potential employers using secure links or QR codes effortlessly.</p>
+          <a href="#" class="readmore stretched-link">Learn more <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div><!-- End Service Item -->
+
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="service-item position-relative">
+          <div class="icon">
+            <i class="fa-solid fa-sync"></i>
+          </div>
+          <h3>Real-Time Updates</h3>
+          <p>Update skills, work experience, or certifications anytime. Blockchain ensures all changes are instantly verifiable.</p>
+          <a href="#" class="readmore stretched-link">Learn more <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div><!-- End Service Item -->
+
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+        <div class="service-item position-relative">
+          <div class="icon">
+            <i class="fa-solid fa-certificate"></i>
+          </div>
+          <h3>Credential Verification</h3>
+          <p>Endorsements, certificates, and achievements are verified and stored on the blockchain for employer trust.</p>
+          <a href="#" class="readmore stretched-link">Learn more <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div><!-- End Service Item -->
+<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+  <div class="service-item position-relative">
+    <div class="icon">
+      <i class="fa-solid fa-users"></i>
+    </div>
+    <h3>Trusted Recommendations</h3>
+    <p>Endorsements from colleagues and previous employers are securely stored on the blockchain, providing reliable verification of your skills.</p>
+    <a href="#" class="readmore stretched-link">Learn more <i class="bi bi-arrow-right"></i></a>
+  </div>
+</div><!-- End Service Item -->
+
+    </div>
+
+  </div>
+</section><!-- End Services Section -->
+
+<!-- ======= Alt Services Section ======= -->
+<section id="alt-services" class="alt-services">
+  <div class="container" data-aos="fade-up">
+
+    <div class="row justify-content-around gy-4">
+      <div class="col-lg-6 img-bg" style="background-image: url('{% static "main/img/constructions-1.jpg" %}');" data-aos="zoom-in" data-aos-delay="100"></div>
+
+      <div class="col-lg-5 d-flex flex-column justify-content-center">
+        <h3>Why Choose Blockchain Resume Platform?</h3>
+        <p>Provide employers with instant verification of your skills and experience, enhancing credibility and making the hiring process faster and more reliable.</p>
+
+        <div class="icon-box d-flex position-relative" data-aos="fade-up" data-aos-delay="100">
+          <i class="bi bi-shield-check flex-shrink-0"></i>
+          <div>
+            <h4><a href="" class="stretched-link">Secure & Tamper-Proof</a></h4>
+            <p>All resume data is stored securely on blockchain, ensuring authenticity and preventing tampering.</p>
+          </div>
+        </div><!-- End Icon Box -->
+
+        <div class="icon-box d-flex position-relative" data-aos="fade-up" data-aos-delay="200">
+          <i class="bi bi-speedometer2 flex-shrink-0"></i>
+          <div>
+            <h4><a href="" class="stretched-link">Instant Verification</a></h4>
+            <p>Employers can verify your credentials instantly, saving time and building trust.</p>
+          </div>
+        </div><!-- End Icon Box -->
+
+        <div class="icon-box d-flex position-relative" data-aos="fade-up" data-aos-delay="300">
+          <i class="bi bi-share-fill flex-shrink-0"></i>
+          <div>
+            <h4><a href="" class="stretched-link">Easy Sharing</a></h4>
+            <p>Generate secure links or QR codes to share your verified resume with potential employers effortlessly.</p>
+          </div>
+        </div><!-- End Icon Box -->
+
+        <div class="icon-box d-flex position-relative" data-aos="fade-up" data-aos-delay="400">
+          <i class="bi bi-arrow-repeat flex-shrink-0"></i>
+          <div>
+            <h4><a href="" class="stretched-link">Real-Time Updates</a></h4>
+            <p>Update your resume anytime and all changes are reflected immediately on the blockchain.</p>
+          </div>
+        </div><!-- End Icon Box -->
+
+      </div>
+    </div>
+
+  </div>
+</section><!-- End Alt Services Section -->
+
+
+    
+
+   <!-- ======= Features Section ======= -->
+<section id="features" class="features section-bg">
+  <div class="container" data-aos="fade-up">
+
+    <ul class="nav nav-tabs row g-2 d-flex">
+
+      <li class="nav-item col-3">
+        <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#tab-1">
+          <h4>Immutable Storage</h4>
+        </a>
+      </li>
+
+      <li class="nav-item col-3">
+        <a class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-2">
+          <h4>Instant Verification</h4>
+        </a>
+      </li>
+
+      <li class="nav-item col-3">
+        <a class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-3">
+          <h4>Easy Sharing</h4>
+        </a>
+      </li>
+
+      <li class="nav-item col-3">
+        <a class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-4">
+          <h4>Real-Time Updates</h4>
+        </a>
+      </li>
+
+    </ul>
+
+    <div class="tab-content">
+
+      <div class="tab-pane active show" id="tab-1">
+        <div class="row">
+          <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center"
+               data-aos="fade-up" data-aos-delay="100">
+            <h3>Secure Blockchain Storage</h3>
+            <p class="fst-italic">
+              All your resume details, work history, skills, and certifications are stored securely on the blockchain, ensuring tamper-proof and reliable records.
+            </p>
+            <ul>
+              <li><i class="bi bi-check2-all"></i> Tamper-proof record of qualifications and experience.</li>
+              <li><i class="bi bi-check2-all"></i> Each update is securely logged on the blockchain.</li>
+              <li><i class="bi bi-check2-all"></i> Protects against fraud and falsified information.</li>
+            </ul>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2 text-center" data-aos="fade-up" data-aos-delay="200">
+            <img src="{% static 'main/img/3125.jpg' %}" alt="" class="img-fluid">
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-2">
+        <div class="row">
+          <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
+            <h3>Instant Employer Verification</h3>
+            <p class="fst-italic">
+              Employers can instantly verify your skills, credentials, and work history directly from the blockchain.
+            </p>
+            <ul>
+              <li><i class="bi bi-check2-all"></i> Reduces hiring time.</li>
+              <li><i class="bi bi-check2-all"></i> Builds trust between job seekers and employers.</li>
+              <li><i class="bi bi-check2-all"></i> Real-time validation of certificates and endorsements.</li>
+              <li><i class="bi bi-check2-all"></i> Eliminates need for manual verification.</li>
+            </ul>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2 text-center">
+            <img src="{% static 'main/img/block.jpg' %}" alt="" class="img-fluid">
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-3">
+        <div class="row">
+          <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
+            <h3>Share Easily with Employers</h3>
+            <ul>
+              <li><i class="bi bi-check2-all"></i> Generate secure links or QR codes to share your resume.</li>
+              <li><i class="bi bi-check2-all"></i> Share blockchain-verified profiles effortlessly.</li>
+              <li><i class="bi bi-check2-all"></i> Control who can view your credentials.</li>
+            </ul>
+            <p class="fst-italic">
+              You have full control over your professional information while ensuring authenticity for employers.
+            </p>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2 text-center">
+            <img src="{% static 'main/img/block.jpg' %}" alt="" class="img-fluid">
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-4">
+        <div class="row">
+          <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
+            <h3>Update in Real-Time</h3>
+            <p class="fst-italic">
+              Add new skills, certifications, or experiences anytime. All updates are instantly reflected on the blockchain for verification.
+            </p>
+            <ul>
+              <li><i class="bi bi-check2-all"></i> Keep your resume current without manual validation.</li>
+              <li><i class="bi bi-check2-all"></i> Employers see updated credentials in real-time.</li>
+              <li><i class="bi bi-check2-all"></i> Maintain credibility with verified records.</li>
+            </ul>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2 text-center">
+            <img src="{% static 'main/img/3125.jpg' %}" alt="" class="img-fluid">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section><!-- End Features Section -->
+  </main><!-- End #main -->
+
+ {% endblock %}

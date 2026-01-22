@@ -1,0 +1,155 @@
+{% extends "base-main.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+  .login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+  }
+ 
+  .login-card {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 30px 50px;
+    max-width: 900px;
+    width: 100%;
+    box-shadow: 0 12px 50px rgba(0, 0, 0, 0.2);
+  }
+
+  .login-image img {
+    max-width: 200px;
+    border-radius: 12px;
+  }
+
+  .login-image {
+    margin-right: 40px;
+  }
+
+  .login-form-side {
+    flex: 1;
+  }
+
+  .login-form-side h2 {
+    color: #ffc019;
+    font-weight: 700;
+    margin-bottom: 30px;
+  }
+
+  .input-group-text {
+    background: #ffc019;
+    border: none;
+    color: ffc019;
+  }
+
+  .form-control:focus {
+    border-color: #ffc019;
+    box-shadow: 0 0 0 0.2rem rgba(13, 107, 104, 0.25);
+  }
+
+  .btn-login {
+    background-color: #ffc019;
+    border-color: #ffc019;
+    color: #fff;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .btn-login:hover {
+    background-color: #fff;
+    border-color: #ffc019;
+    
+  }
+
+  .forgot-link {
+    color: #ffc019;
+    text-decoration: none;
+  }
+
+  .forgot-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .login-card {
+      flex-direction: column;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .login-image {
+      margin-right: 0;
+      margin-bottom: 30px;
+    }
+
+    .login-form-side h2 {
+      text-align: center;
+    }
+  }
+</style>
+<!-- Hero Section (smaller height) -->
+<section class="page-title-section d-flex align-items-center position-relative"
+  style="background: url('{% static "main/img/services-1.jpg" %}') center center/cover no-repeat; height: 45vh;">
+
+  <!-- Black Overlay -->
+  <div class="position-absolute top-0 start-0 w-100 h-100" 
+       style="background: rgba(0, 0, 0, 0.55);">
+  </div>
+
+  <div class="container text-center text-white position-relative" data-aos="fade-down">
+    <h1 class="fw-bold display-5">Admin Login</h1>
+<p class="mt-2">
+    Login to your admin dashboard to manage candidates, view verified resumes, and control all hiring operations.
+</p>
+
+</div>
+
+
+</section>
+
+
+
+
+<!-- Login Card -->
+<div class="login-container">
+  <div class="login-card">
+    <!-- Left side image -->
+    <div class="login-image">
+      <img class="img-fluid" src="{% static 'main/img/admin-login.png' %}" alt="Admin Login">
+    </div>
+
+    <!-- Right side form -->
+    <div class="login-form-side">
+      <h2>Admin Login</h2>
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3 input-group">
+          <span class="input-group-text"><i class="fa fa-user"></i></span>
+          <input type="text" name="username" class="form-control" placeholder="Username" required>
+        </div>
+        <div class="mb-3 input-group">
+          <span class="input-group-text"><i class="fa fa-lock"></i></span>
+          <input type="password" name="password" class="form-control" placeholder="Password" required>
+        </div>
+        <div class="d-flex justify-content-between mb-3">
+          <div>
+            <input type="checkbox" id="remember" class="form-check-input">
+            <label for="remember" class="form-check-label">Remember Me</label>
+          </div>
+         
+        </div>
+        <button type="submit" class="btn btn-login w-100">Login</button>
+      </form>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% endblock %}

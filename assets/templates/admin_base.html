@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root{
+    --sidebar-bg: #111;
+    --accent-yellow: #f4c542;
+    --page-bg: #f9f9f9;
+    --card-bg: #ffffff;
+    --muted: #777;
+    --topbar-height: 60px;
+    --sidebar-width: 260px;
+    --shadow-sm: 0 2px 6px rgba(0,0,0,0.1);
+    --font: 'Segoe UI', sans-serif;
+}
+
+/* =============== BODY ================= */
+body {
+    background: var(--page-bg);
+    font-family: var(--font);
+    margin: 0;
+}
+
+/* =============== SIDEBAR ================= */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: var(--sidebar-bg);
+    color: var(--accent-yellow);
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.sidebar h3 {
+    color: var(--accent-yellow);
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    color: var(--accent-yellow);
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background: var(--accent-yellow);
+    color: #111;
+}
+
+.active-link {
+    background: var(--accent-yellow) !important;
+    color: #111 !important;
+    font-weight: 600;
+}
+
+/* =============== MENU WITH SUBMENU ================= */
+.menu {
+    margin-bottom: 10px;
+}
+
+.menu-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #111;
+    color: var(--accent-yellow);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-title:hover {
+    background: var(--accent-yellow);
+    color: #111;
+}
+
+.menu-title i.fa-chevron-down {
+    margin-left: auto;
+    transition: transform 0.3s ease;
+}
+
+.rotate {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    display: none;
+    flex-direction: column;
+    margin-top: 6px;
+    padding-left: 20px;
+}
+
+.submenu a {
+    padding: 10px 18px;
+    font-size: 14px;
+}
+
+.submenu a:hover {
+    background: var(--accent-yellow);
+    color: #111;
+    border-radius: 6px;
+}
+
+.submenu.open {
+    display: flex;
+}
+
+/* =============== TOP NAVBAR ================= */
+.top-navbar {
+    position: fixed;
+    left: var(--sidebar-width);
+    right: 0;
+    top: 0;
+    height: var(--topbar-height);
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 40px;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-title {
+    margin: 0;
+    font-weight: 600;
+    font-size: 20px;
+}
+
+/* =============== CONTENT ================= */
+.content {
+    margin-left: var(--sidebar-width);
+    padding: calc(var(--topbar-height) + 30px) 30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h3><i class="fa fa-user-shield me-2"></i>Admin Panel</h3>
+    <hr>
+
+    <!-- Dashboard -->
+    <a href="{% url 'admin_dashboard' %}"
+       class="{% if request.resolver_match.url_name == 'admin_dashboard' %}active-link{% endif %}">
+       <i class="fa fa-tachometer-alt"></i> Dashboard
+    </a>
+
+
+    <!-- All Users -->
+    <div class="menu">
+        <div class="menu-title">
+            <i class="fas fa-users"></i> All Users
+            <i class="fa fa-chevron-down"></i>
+        </div>
+
+        <div class="submenu">
+            <a href="{% url 'admin_jobseekers' %}"
+               class="{% if request.resolver_match.url_name == 'admin_jobseekers' %}active-link{% endif %}">
+                <i class="fa fa-user"></i> Job Seekers
+            </a>
+
+            <a href="{% url 'admin_employers' %}"
+               class="{% if request.resolver_match.url_name == 'admin_employers' %}active-link{% endif %}">
+                <i class="fa fa-briefcase"></i> Employers
+            </a>
+        </div>
+    </div>
+
+
+    <!-- Pending Users -->
+    <div class="menu">
+        <div class="menu-title">
+            <i class="fa-solid fa-user-clock"></i> Pending Users
+            <i class="fa fa-chevron-down"></i>
+        </div>
+
+        <div class="submenu">
+            <a href="{% url 'admin_jobseekers_pending' %}"
+               class="{% if request.resolver_match.url_name == 'admin_jobseekers_pending' %}active-link{% endif %}">
+                <i class="fa fa-clock"></i> Pending Job Seekers
+            </a>
+
+            <a href="{% url 'admin_employers_pending' %}"
+               class="{% if request.resolver_match.url_name == 'admin_employers_pending' %}active-link{% endif %}">
+                <i class="fa fa-clock"></i> Pending Employers
+            </a>
+        </div>
+    </div>
+
+
+    <!-- Feedback -->
+    <div class="menu">
+        <div class="menu-title">
+            <i class="fa-solid fa-comments"></i> Feedback
+            <i class="fa fa-chevron-down"></i>
+        </div>
+
+        <div class="submenu">
+            <a href="{% url 'admin_js_feedback' %}"
+               class="{% if request.resolver_match.url_name == 'admin_js_feedback' %}active-link{% endif %}">
+                <i class="fa fa-comment-dots"></i> Job Seeker Feedback
+            </a>
+
+            <a href="{% url 'admin_emp_feedback' %}"
+               class="{% if request.resolver_match.url_name == 'admin_emp_feedback' %}active-link{% endif %}">
+                <i class="fa fa-comment"></i> Employer Feedback
+            </a>
+        </div>
+    </div>
+
+
+    <!-- Logout -->
+    <a href="{% url 'adminlogout' %}">
+        <i class="fa fa-sign-out-alt"></i> Logout
+    </a>
+
+</div>
+
+
+<!-- TOP NAVBAR -->
+<div class="top-navbar">
+    <h3 class="admin-title">Welcome Admin !</h3>
+</div>
+
+
+<!-- CONTENT AREA -->
+<div class="content">
+    {% block content %}
+    {% endblock %}
+</div>
+
+
+<!-- JS — Expandable Sidebar -->
+<script>
+document.querySelectorAll(".menu-title").forEach(title => {
+    title.addEventListener("click", () => {
+        const submenu = title.parentElement.querySelector(".submenu");
+        const arrow = title.querySelector(".fa-chevron-down");
+
+        submenu.classList.toggle("open");
+        arrow.classList.toggle("rotate");
+    });
+});
+
+// Auto-open submenu if it contains active link
+document.querySelectorAll(".submenu").forEach(sub => {
+    if (sub.querySelector(".active-link")) {
+        sub.classList.add("open");
+        sub.parentElement.querySelector(".fa-chevron-down").classList.add("rotate");
+    }
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% if messages %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    {% for message in messages %}
+      Swal.fire({
+        icon: "{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% elif message.tags == 'warning' %}warning{% else %}info{% endif %}",
+        title: "{{ message.tags|title }}",
+        text: "{{ message|escapejs }}",
+        timer: 3000,
+        showConfirmButton: false
+      });
+    {% endfor %}
+  });
+</script>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employer Dashboard</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+        :root{
+            --sidebar-bg: #111;
+            --accent-yellow: #f4c542;
+            --page-bg: #f9f9f9;
+            --card-bg: #ffffff;
+            --muted: #777;
+            --topbar-height: 60px;
+            --sidebar-width: 260px;
+            --shadow-sm: 0 2px 6px rgba(0,0,0,0.1);
+            --shadow-md: 0 6px 18px rgba(11,24,40,0.06);
+            --font: 'Segoe UI', sans-serif;
+        }
+
+        html,body{
+            height:100%;
+        }
+        body {
+            font-family: var(--font);
+            background-color: var(--page-bg);
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        /* ================= Sidebar ================= */
+       .sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background-color: var(--sidebar-bg);
+    color: var(--accent-yellow);
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 20;
+    margin-bottom: 8px;
+
+    /* NEW */
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* OPTIONAL: smooth scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: auto;
+}
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 26px;
+            color: var(--accent-yellow);
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 18px;
+            color: var(--accent-yellow);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+            cursor: pointer;
+            margin-bottom: 8px; 
+            
+        }
+
+        .sidebar a i { min-width: 20px; text-align: center; }
+
+        .sidebar a:hover {
+            background-color: var(--accent-yellow);
+            color: #111;
+        }
+
+        .active-link {
+            background-color: var(--accent-yellow) !important;
+            color: #111 !important;
+            font-weight: 600;
+        }
+
+        /* ================= Top Navbar ================= */
+        .top-navbar {
+            position: fixed;
+            left: var(--sidebar-width);
+            right: 0;
+            top: 0;
+            height: var(--topbar-height);
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 70px;
+            z-index: 15;
+            box-shadow: var(--shadow-sm);
+            box-sizing: border-box;
+        }
+
+        .admin-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+            color: #444;
+            padding-right: 40px;
+        }
+
+        .top-navbar .logout-btn {
+            background: var(--accent-yellow);
+            color: #111;
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .top-navbar .logout-btn:hover {
+            background: #111;
+            color: var(--accent-yellow);
+        }
+
+        /* ================= Content Area ================= */
+        .content {
+            margin-left: var(--sidebar-width);
+            padding: calc(var(--topbar-height) + 30px) 30px 40px 30px;
+            min-height: calc(100vh - var(--topbar-height));
+            box-sizing: border-box;
+        }
+
+        .card {
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            background-color: var(--card-bg);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar { width: 220px; }
+            .content { margin-left: 220px; }
+            .top-navbar { left: 220px; padding: 0 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; height: auto; position: relative; }
+            .top-navbar { left: 0; }
+            .content { margin-left: 0; padding-top: calc(var(--topbar-height) + 20px); }
+        }
+        .menu {
+    margin-bottom: 8px;
+}
+
+.menu-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: #111;
+    color: var(--accent-yellow);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-title:hover {
+    background: var(--accent-yellow);
+    color: #111;
+}
+
+.menu-title i.fa-chevron-down {
+    transition: transform 0.3s;
+}
+
+.submenu {
+    display: none;
+    flex-direction: column;
+    margin-left: 10px;
+    
+    padding-left: 10px;
+}
+
+.submenu a {
+    padding: 10px 16px;
+    font-size: 14px;
+    color: var(--accent-yellow);
+}
+
+.submenu a:hover {
+    background: var(--accent-yellow);
+    color: #111;
+    border-radius: 6px;
+}
+
+/* When opened */
+.submenu.open {
+    display: flex;
+}
+
+.rotate {
+    transform: rotate(180deg);
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2><i class="fa fa-briefcase me-2"></i>Employer</h2>
+
+    <a href="{% url 'employer_dashboard' %}" 
+       class="{% if request.resolver_match.url_name == 'employer_dashboard' %}active-link{% endif %}">
+      <i class="fa fa-tachometer-alt"></i> Dashboard
+    </a>
+
+    <a href="{% url 'employer_profile' %}" 
+       class="{% if request.resolver_match.url_name == 'employer_profile' %}active-link{% endif %}">
+      <i class="fa fa-user"></i> Profile
+    </a>
+    <a href="{% url 'employer_add_job' %}"
+   class="{% if request.resolver_match.url_name == 'employer_add_job' %}active-link{% endif %}">
+    <i class="fa fa-plus-circle"></i> Post Job
+</a>
+
+    <a href="{% url 'employer_job_postings' %}" 
+       class="{% if request.resolver_match.url_name == 'employer_job_postings' %}active-link{% endif %}">
+      <i class="fa fa-briefcase"></i> Job Postings
+    </a>
+
+    <!-- NEW MENU ITEM -->
+    <a href="{% url 'employer_applications' %}"
+       class="{% if request.resolver_match.url_name == 'employer_applications' %}active-link{% endif %}">
+      <i class="fa fa-users"></i> Applications
+    </a>
+    <!-- END -->
+    {% comment %} <a href="{% url 'application_status_view' %}"
+   class="{% if request.resolver_match.url_name == 'application_status_view' %}active-link{% endif %}">
+  <i class="fa fa-chart-line"></i> Status Overview
+</a> {% endcomment %}
+<!-- Status Main Menu -->
+<div class="menu mt-2">
+    <div class="menu-title status-toggle">
+        <i class="fa fa-chart-line me-2 ms-1"></i> Status Overview
+        <i class="fa fa-chevron-down ms-auto"></i>
+    </div>
+
+    <div class="submenu status-submenu">
+        <a href="{% url 'pending_applications' %}"
+           class="{% if request.resolver_match.url_name == 'pending_applications' %}active-link{% endif %}">
+            <i class="fa fa-clock"></i> Pending
+        </a>
+
+        <a href="{% url 'accepted_applications' %}"
+           class="{% if request.resolver_match.url_name == 'accepted_applications' %}active-link{% endif %}">
+            <i class="fa fa-check-circle"></i> Accepted
+        </a>
+
+        <a href="{% url 'rejected_applications' %}"
+           class="{% if request.resolver_match.url_name == 'rejected_applications' %}active-link{% endif %}">
+            <i class="fa fa-times-circle"></i> Rejected
+        </a>
+
+        <a href="{% url 'shortlisted_applications' %}"
+           class="{% if request.resolver_match.url_name == 'shortlisted_applications' %}active-link{% endif %}">
+            <i class="fa fa-star"></i> Shortlisted
+        </a>
+
+        <a href="{% url 'application_status_view' %}"
+           class="{% if request.resolver_match.url_name == 'application_status_view' %}active-link{% endif %}">
+           <i class="fa fa-chart-line"></i> Overview
+        </a>
+    </div>
+</div>
+
+    <a href="{% url 'employer_feedback' %}" 
+       class="{% if request.resolver_match.url_name == 'employer_feedback' %}active-link{% endif %}">
+      <i class="fa fa-comment-dots"></i> Feedback
+    </a>
+<a href="{% url 'employer_ai_settings' %}"
+   class="{% if request.resolver_match.url_name == 'employer_ai_settings' %}active-link{% endif %}">
+   <i class="fa fa-robot"></i> AI Settings
+</a>
+
+   
+  <a href="{% url 'application_blockchain_history' %}"
+  class="{% if request.resolver_match.url_name == 'application_blockchain_history' %}active{% endif %}">
+    <i class="fa fa-link"></i> Blockchain Records
+  </a>
+
+
+
+    <a href="{% url 'employer_logout' %}">
+      <i class="fa fa-sign-out-alt"></i> Logout
+    </a>
+</div>
+
+
+  <!-- Top Navbar -->
+  <div class="top-navbar">
+         <h3 class="admin-title">
+    Welcome Employee !
+</h3>
+  </div>
+
+  <!-- Page Content -->
+  <div class="content">
+      {% block content %}
+      {% endblock %}
+  </div>
+
+  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+  {% if messages %}
+    {% for message in messages %}
+      {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+        <script>swal({ title: "Success!", text: "{{ message }}", icon: "success", button: "OK" });</script>
+      {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+        <script>swal({ title: "Warning!", text: "{{ message }}", icon: "warning", button: "OK" });</script>
+      {% elif message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
+        <script>swal({ title: "Info!", text: "{{ message }}", icon: "info", button: "OK" });</script>
+      {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+        <script>swal({ title: "Error!", text: "{{ message }}", icon: "error", button: "OK" });</script>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+ <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toggle = document.querySelector(".status-toggle");
+  const submenu = document.querySelector(".status-submenu");
+  const arrow = toggle ? toggle.querySelector(".fa-chevron-down") : null;
+
+  if (!toggle || !submenu) return; // nothing to do
+
+  // Attach click handler safely
+  toggle.addEventListener("click", () => {
+    submenu.classList.toggle("open");
+    if (arrow) arrow.classList.toggle("rotate");
+  });
+
+  // Auto-open if a child link is already active
+  if (submenu.querySelector && submenu.querySelector("a.active-link")) {
+    submenu.classList.add("open");
+    if (arrow) arrow.classList.add("rotate");
+  }
+});
+</script>
+
+
+
+</body>
+</html>

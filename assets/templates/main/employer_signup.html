@@ -1,0 +1,116 @@
+{% extends 'base-main.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+     .btn-custom {
+        background-color: #ffc019;  
+        color: #fff;
+        transition: 0.3s ease-in-out;
+        border-radius: 50px;  /* makes it fully rounded */
+        padding: 10px 20px;   /
+     }
+      .btn-custom:hover {
+        background-color: #fff;
+        border: 1px solid #ffc019;
+        color: #000;
+    }
+
+    .card-custom {
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        padding: 30px;
+    }
+
+    .form-label {
+        font-weight: 500;
+    }
+</style>
+
+<section class="page-title-section d-flex align-items-center position-relative"
+  style="background: url('{% static "main/img/services-1.jpg" %}') center center/cover no-repeat; height: 40vh;">
+
+  <div class="position-absolute top-0 start-0 w-100 h-100" 
+       style="background: rgba(0, 0, 0, 0.55);">
+  </div>
+
+  <div class="container text-center text-white position-relative" data-aos="fade-down">
+    <h1 class="fw-bold display-5">Employer Registration</h1>
+    <p class="mt-2">
+        Create your employer account and access blockchain-verified resumes to hire trusted, authenticated candidates.
+    </p>
+  </div>
+</section>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="card card-custom">
+                <div class="card-header text-white text-center py-3" style="background: #ffc019;">
+                    <h4 class="mb-0">Employer Registration</h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <!-- Left Column -->
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" name="name" class="form-control" placeholder="Enter your full name" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Company Name</label>
+                                    <input type="text" name="company" class="form-control" placeholder="Your company name" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" name="email" class="form-control" placeholder="example@company.com" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" name="password" class="form-control" minlength="6" required>
+                                </div>
+                            </div>
+
+                            <!-- Right Column -->
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Contact Number</label>
+                                    <input type="text" name="contact" class="form-control" placeholder="Company contact number" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Company Address</label>
+                                    <textarea name="address" class="form-control" rows="5" placeholder="Company address" required></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Upload Company Logo</label>
+                                    <input type="file" name="image" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                         <div class="mb-3">
+        <label class="form-label">Upload Recruiter ID Proof</label>
+        <input type="file" name="id_proof" class="form-control" required>
+    </div>
+
+                        <div class="d-grid mt-4">
+                            <button class="btn btn-custom w-50 mx-auto">Register as Employer</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

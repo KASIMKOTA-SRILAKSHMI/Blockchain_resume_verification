@@ -1,0 +1,558 @@
+{% extends "base_user.html" %}
+{% load static %}
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- Root Theme ----------- */
+:root{
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --accent: #f4c542;
+    --accent-dark: #e5b124;
+    --border: #e6e9ef;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(15,23,42,0.08);
+    --shadow-soft: 0 6px 18px rgba(15,23,42,0.06);
+}
+
+/* ---------- Page Background ---------- */
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: #111827;
+}
+
+/* ---------- Main Resume Editor Card ---------- */
+.resume-editor {
+    background: var(--card);
+    padding: 32px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 40px auto;
+    border: 1px solid rgba(15,23,42,0.03);
+    max-width: 1100px;
+    position: relative;
+}
+
+/* Top yellow accent */
+.resume-editor::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 24px;
+    right: 24px;
+    height: 6px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+    border-radius: 999px;
+}
+
+/* Push down content from accent */
+.resume-editor > form, .resume-editor > h2 {
+    margin-top: 22px;
+}
+
+/* ---------- Headings ---------- */
+h2 {
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #0f172a;
+}
+
+.section h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #111827;
+    padding-left: 4px;
+}
+.section-1 h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #111827;
+    padding-left: 4px;
+}
+
+/* ---------- Field Blocks ---------- */
+.section {
+    background: #ffffff;
+    padding: 18px 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 22px;
+    border: 1px solid #f1f1f1;
+}
+
+/* ---------- Rows & Inputs ---------- */
+.field-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.field-row input,
+.field-row textarea,
+.section input,
+.section textarea {
+    flex: 1;
+    background: #fafafa;
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #0f172a;
+}
+
+/* ---------- Two Column Layout ---------- */
+.two-col {
+    display: flex;
+    gap: 20px;
+}
+.col { flex: 1; }
+
+/* ---------- Array Items ---------- */
+.array-item {
+    background: #ffffff;
+    padding: 14px;
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* ---------- Buttons ---------- */
+.btn-outline {
+    background: #ffffff;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.btn-outline:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(244,196,66,0.12);
+}
+
+.btn-yellow {
+    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+    color: #111;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 8px 22px rgba(244,197,66,0.22);
+}
+.btn-yellow:hover {
+    filter: brightness(0.96);
+}
+
+/* ---------- Remove Buttons ---------- */
+.remove-btn {
+    background: #ff6b6b;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+.remove-btn:hover { background: #ff3b3b; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px){
+    .resume-editor { padding: 22px; }
+    .two-col { flex-direction: column; }
+}
+.section-1 textarea {
+    width: 100% !important;
+    flex: 1;
+    background: #fafafa;
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.two-col > .col {
+    display: contents;   /* MAGIC: unwraps children into grid */
+}
+
+.two-col .section {
+    width: 100%;
+}
+
+</style>
+
+<div class="resume-editor">
+    <h2>Create / Edit Resume</h2>
+    <form id="resume-form"
+      method="post"
+      enctype="multipart/form-data"
+      action="{% if resume and resume.id %}{% url 'edit_resume' resume.id %}{% else %}{% url 'create_resume' %}{% endif %}">
+
+        {% csrf_token %}
+
+        <!-- Personal Info -->
+        <div class="section">
+            <h5>Personal Information</h5>
+            <div class="field-row">
+                <input name="fullName" placeholder="Full Name" required value="{{ resume.fullName|default:'' }}">
+                <input name="title" placeholder="Title (e.g., Full Stack Developer)" value="{{ resume.title|default:'' }}">
+            </div>
+            <div class="field-row">
+                <input name="email" placeholder="Email" required value="{{ resume.email|default:'' }}">
+                <input name="phone" placeholder="Phone" value="{{ resume.phone|default:'' }}">
+            </div>
+            <div class="field-row">
+                <input name="location" placeholder="Location (City, Country)" value="{{ resume.location|default:'' }}">
+                <input name="linkedin" placeholder="LinkedIn URL" value="{{ resume.linkedin|default:'' }}">
+                <input name="github" placeholder="GitHub URL" value="{{ resume.github|default:'' }}">
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="section-1">
+            <h5>Summary</h5>
+            <textarea name="summary" rows="3" columns="5" placeholder="Write a short summary about yourself">{{ resume.summary|default:'' }}</textarea>
+        </div>
+
+        <div class="two-col">
+            <div class="col">
+                <!-- Education -->
+                <div class="section">
+                    <h5>Education <small class="small-muted">Add your degrees</small></h5>
+                    <div id="education-list"></div>
+                    <button type="button" id="add-education" class="btn-outline">+ Add Education</button>
+                </div>
+
+                <!-- Projects -->
+                <div class="section">
+                    <h5>Projects</h5>
+                    <div id="projects-list"></div>
+                    <button type="button" id="add-project" class="btn-outline">+ Add Project</button>
+                </div>
+
+                <!-- Skills -->
+                <div class="section">
+                    <h5>Skills</h5>
+                    <div id="skills-list"></div>
+                    <button type="button" id="add-skill" class="btn-outline">+ Add Skill</button>
+                </div>
+
+                <!-- Certifications -->
+                <div class="section">
+                    <h5>Certifications</h5>
+                    <div id="certifications-list"></div>
+                    <button type="button" id="add-certification" class="btn-outline">+ Add Certification</button>
+                </div>
+
+                <!-- Languages -->
+                <div class="section">
+                    <h5>Languages</h5>
+                   <input name="languages_raw" placeholder="e.g., English:Fluent, Telugu:Native"
+       value="{% if resume.languages %}{{ resume.languages|join:', ' }}{% endif %}">
+
+                </div>
+
+                <!-- Achievements -->
+                <div class="section">
+                    <h5>Achievements</h5>
+                    <div id="achievements-list"></div>
+                    <button type="button" id="add-achievement" class="btn-outline">+ Add Achievement</button>
+                </div>
+            </div>
+
+            <div class="col">
+                <!-- Experience -->
+                <div class="section">
+                    <h5>Experience <small class="small-muted">Add jobs (most recent first)</small></h5>
+                    <div id="experience-list"></div>
+                    <button type="button" id="add-experience" class="btn-outline">+ Add Experience</button>
+                </div>
+
+                <!-- Evidence -->
+                <div class="section">
+                    <h5>Evidence</h5>
+                    <input type="file" name="evidence_files" multiple>
+                    <div class="small-muted mt-1">Upload diplomas, offer letters, certificates (optional)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-3" style="display:flex; gap: 12px;">
+            <button type="submit" class="btn-yellow">Save Resume</button>
+        </div>
+
+        <!-- Hidden JSON fields -->
+        <input type="hidden" name="education_json" id="education_json">
+        <input type="hidden" name="experience_json" id="experience_json">
+        <input type="hidden" name="projects_json" id="projects_json">
+        <input type="hidden" name="skills_json" id="skills_json">
+        <input type="hidden" name="languages_json" id="languages_json">
+        <input type="hidden" name="certifications_json" id="certifications_json">
+        <input type="hidden" name="achievements_json" id="achievements_json">
+    </form>
+</div>
+
+<!-- Templates for dynamic items -->
+<template id="education-template">
+    <div class="array-item edu-item">
+        <div class="field-row">
+            <input class="edu-institution" placeholder="Institution" required>
+            <input class="edu-degree" placeholder="Degree" required>
+        </div>
+        <div class="field-row">
+            <input class="edu-field" placeholder="Field of Study">
+            <input class="edu-start" type="date" placeholder="Start Date">
+            <input class="edu-end" type="date" placeholder="End Date">
+            <button type="button" class="remove-btn">Remove</button>
+        </div>
+    </div>
+</template>
+
+<template id="experience-template">
+    <div class="array-item exp-item">
+        <div class="field-row">
+            <input class="exp-company" placeholder="Company" required>
+            <input class="exp-title" placeholder="Title" required>
+        </div>
+        <div class="field-row">
+            <input class="exp-start" type="date">
+            <input class="exp-end" type="date">
+            <input class="exp-location" placeholder="Location">
+        </div>
+       
+        <button type="button" class="remove-btn">Remove</button>
+    </div>
+</template>
+
+<template id="projects-template">
+    <div class="array-item proj-item">
+        <input class="proj-name" placeholder="Project Name" required>
+        <textarea class="proj-desc" rows="2" placeholder="Project Description"></textarea>
+        <button type="button" class="remove-btn">Remove</button>
+    </div>
+</template>
+
+<template id="skills-template">
+    <div class="array-item skill-item">
+        <input class="skill-name" placeholder="Skill Name" required>
+        <input class="skill-level" placeholder="Level (optional)">
+        <button type="button" class="remove-btn">Remove</button>
+    </div>
+</template>
+
+<template id="certifications-template">
+    <div class="array-item cert-item">
+        <input class="cert-name" placeholder="Certification Name" required>
+        <input class="cert-issuer" placeholder="Issuer (optional)">
+        <input class="cert-date" type="date" placeholder="Date (optional)">
+        <button type="button" class="remove-btn">Remove</button>
+    </div>
+</template>
+
+<template id="achievements-template">
+    <div class="array-item ach-item">
+        <input class="ach-title" placeholder="Achievement Title" required>
+        <textarea class="ach-desc" rows="2" placeholder="Description (optional)"></textarea>
+        <button type="button" class="remove-btn">Remove</button>
+    </div>
+</template>
+
+<script>
+    // 🔴 THIS WAS MISSING
+    window.RESUME_JSON = {{ resume_json|default:"{}"|safe }};
+    console.log("RESUME_JSON loaded:", window.RESUME_JSON);
+</script>
+
+<!-- JS for dynamic arrays -->
+<script>
+
+
+function populateArray(containerId, templateId, data, fillFields) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    (data || []).forEach(item => {
+        const t = document.getElementById(templateId).content.cloneNode(true);
+        fillFields.forEach(f => {
+            if (item[f.key] !== undefined) {
+                const el = t.querySelector(f.selector);
+                if (el) el.value = item[f.key];
+            }
+        });
+        container.appendChild(t);
+    });
+}
+
+function serializeArray(containerId, selectors) {
+    const container = document.getElementById(containerId);
+    if (!container) return [];
+
+    const arr = [];
+    container.querySelectorAll(".array-item").forEach(item => {
+        const obj = {};
+        selectors.forEach(sel => {
+            const el = item.querySelector(sel.selector);
+            obj[sel.key] = el ? el.value : "";
+        });
+        arr.push(obj);
+    });
+    return arr;
+}
+
+function addItem(buttonId, templateId, containerId) {
+    const btn = document.getElementById(buttonId);
+    if (!btn) return;
+
+    btn.addEventListener("click", () => {
+        const t = document.getElementById(templateId).content.cloneNode(true);
+        document.getElementById(containerId).appendChild(t);
+    });
+}
+
+/* ===============================
+   MAIN INITIALIZER
+================================ */
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* ---------- Bind Add Buttons ---------- */
+    addItem("add-education", "education-template", "education-list");
+    addItem("add-experience", "experience-template", "experience-list");
+    addItem("add-project", "projects-template", "projects-list");
+    addItem("add-skill", "skills-template", "skills-list");
+    addItem("add-certification", "certifications-template", "certifications-list");
+    addItem("add-achievement", "achievements-template", "achievements-list");
+
+    /* ---------- Remove Buttons ---------- */
+    document.addEventListener("click", (e) => {
+        if (e.target.classList.contains("remove-btn")) {
+            e.target.closest(".array-item")?.remove();
+        }
+    });
+
+    /* ---------- Load Resume JSON (EDIT MODE) ---------- */
+    if (window.RESUME_JSON) {
+        const R = window.RESUME_JSON;
+
+        populateArray("education-list", "education-template", R.education, [
+            { selector: ".edu-institution", key: "institution" },
+            { selector: ".edu-degree", key: "degree" },
+            { selector: ".edu-field", key: "fieldOfStudy" },
+            { selector: ".edu-start", key: "startDate" },
+            { selector: ".edu-end", key: "endDate" }
+        ]);
+
+        populateArray("experience-list", "experience-template", R.experience, [
+            { selector: ".exp-company", key: "company" },
+            { selector: ".exp-title", key: "title" },
+            { selector: ".exp-start", key: "startDate" },
+            { selector: ".exp-end", key: "endDate" },
+            { selector: ".exp-location", key: "location" }
+        ]);
+
+        populateArray("projects-list", "projects-template", R.projects, [
+            { selector: ".proj-name", key: "name" },
+            { selector: ".proj-desc", key: "description" }
+        ]);
+
+        populateArray("skills-list", "skills-template", R.skills, [
+            { selector: ".skill-name", key: "name" },
+            { selector: ".skill-level", key: "level" }
+        ]);
+
+        populateArray("certifications-list", "certifications-template", R.certifications, [
+            { selector: ".cert-name", key: "name" },
+            { selector: ".cert-issuer", key: "issuer" },
+            { selector: ".cert-date", key: "date" }
+        ]);
+
+        populateArray("achievements-list", "achievements-template", R.achievements, [
+            { selector: ".ach-title", key: "title" },
+            { selector: ".ach-desc", key: "description" }
+        ]);
+
+        if (R.languages) {
+            const langInput = document.querySelector('[name="languages_raw"]');
+            if (langInput) langInput.value = R.languages.join(", ");
+        }
+    }
+
+    /* ---------- Before Submit ---------- */
+    const form = document.getElementById("resume-form");
+    if (!form) return;
+
+    form.addEventListener("submit", () => {
+
+        document.getElementById("education_json").value = JSON.stringify(
+            serializeArray("education-list", [
+                { selector: ".edu-institution", key: "institution" },
+                { selector: ".edu-degree", key: "degree" },
+                { selector: ".edu-field", key: "fieldOfStudy" },
+                { selector: ".edu-start", key: "startDate" },
+                { selector: ".edu-end", key: "endDate" }
+            ])
+        );
+
+        document.getElementById("experience_json").value = JSON.stringify(
+            serializeArray("experience-list", [
+                { selector: ".exp-company", key: "company" },
+                { selector: ".exp-title", key: "title" },
+                { selector: ".exp-start", key: "startDate" },
+                { selector: ".exp-end", key: "endDate" },
+                { selector: ".exp-location", key: "location" }
+            ])
+        );
+
+        document.getElementById("projects_json").value = JSON.stringify(
+            serializeArray("projects-list", [
+                { selector: ".proj-name", key: "name" },
+                { selector: ".proj-desc", key: "description" }
+            ])
+        );
+
+        document.getElementById("skills_json").value = JSON.stringify(
+            serializeArray("skills-list", [
+                { selector: ".skill-name", key: "name" },
+                { selector: ".skill-level", key: "level" }
+            ])
+        );
+
+        document.getElementById("certifications_json").value = JSON.stringify(
+            serializeArray("certifications-list", [
+                { selector: ".cert-name", key: "name" },
+                { selector: ".cert-issuer", key: "issuer" },
+                { selector: ".cert-date", key: "date" }
+            ])
+        );
+
+        document.getElementById("achievements_json").value = JSON.stringify(
+            serializeArray("achievements-list", [
+                { selector: ".ach-title", key: "title" },
+                { selector: ".ach-desc", key: "description" }
+            ])
+        );
+
+        const langRaw = document.querySelector('[name="languages_raw"]')?.value || "";
+        const langs = langRaw.split(",").map(s => s.trim()).filter(Boolean);
+        document.getElementById("languages_json").value = JSON.stringify(langs);
+    });
+});
+
+</script>
+
+{% endblock %}

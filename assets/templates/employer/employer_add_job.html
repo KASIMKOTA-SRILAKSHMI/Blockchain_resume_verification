@@ -1,0 +1,213 @@
+{% extends "employer_base.html" %}
+{% block content %}
+
+<style>
+:root {
+    --accent: #f4c430;
+    --accent-dark: #e9b720;
+    --muted: #6b7280;
+    --text: #111827;
+    --card-radius: 18px;
+    --card-shadow: 0 8px 26px rgba(15,23,42,0.06);
+    --card-shadow-hover: 0 16px 40px rgba(15,23,42,0.12);
+}
+
+/* Main Card */
+.job-form-card {
+    background: #ffffff;
+    padding: 32px 32px 28px 32px;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    border: 1px solid #f1f1f1;
+    position: relative;
+    transition: 0.25s ease;
+    width:100%;
+}
+
+/* Yellow Top Accent */
+.job-form-card::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 24px;
+    right: 24px;
+    height: 6px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+    border-radius: 999px;
+}
+.job-form-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+/* Title */
+.job-form-title {
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 32px;
+    color: var(--text);
+    margin-top: 18px;
+}
+
+/* Input Wrapper */
+.input-icon-group {
+    position: relative;
+}
+
+.input-icon-group i {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #b88a00;
+    font-size: 17px;
+}
+
+/* Input Fields */
+.form-control-lg,
+textarea.form-control,
+select.form-control-lg {
+    border-radius: 12px !important;
+    border: 1px solid #e6e6e6;
+    background: #fafafa;
+    font-size: 15px;
+    padding: 12px 14px 12px 42px; /* space for icon */
+}
+
+.form-control-lg:focus,
+textarea.form-control:focus,
+select.form-control-lg:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(244,196,48,0.18);
+}
+
+/* Submit Button */
+.btn-success {
+    background: #e9b720 !important;
+    border: none !important;
+    font-weight: 700 !important;
+    padding: 12px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 8px 22px rgba(70,180,100,0.20) !important;
+}
+.btn-success:hover { filter: brightness(0.93); }
+</style>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+
+            <div class="job-form-card">
+
+                <h2 class="job-form-title">
+                    {% if job %}Edit Job{% else %}Add Job{% endif %}
+                </h2>
+
+                <form method="POST">
+  {% csrf_token %}
+
+  <div class="row g-4">
+
+    <!-- LEFT COLUMN -->
+    <div class="col-md-6">
+
+      <div class="mb-3 input-icon-group">
+        <i class="fa fa-briefcase"></i>
+        <input type="text" name="title"
+               placeholder="Job Title"
+               class="form-control form-control-lg"
+               value="{{ job.title|default:'' }}" required>
+      </div>
+
+      <div class="mb-3 input-icon-group">
+        <i class="fa fa-map-marker-alt"></i>
+        <input type="text" name="location"
+               placeholder="Location"
+               class="form-control form-control-lg"
+               value="{{ job.location|default:'' }}" required>
+      </div>
+
+      <div class="mb-3 input-icon-group">
+        <i class="fa fa-clock"></i>
+        <select name="employment_type" class="form-control form-control-lg" required>
+          <option value="">Employment Type</option>
+          <option value="Full-Time" {% if job.employment_type == 'Full-Time' %}selected{% endif %}>Full-Time</option>
+          <option value="Part-Time" {% if job.employment_type == 'Part-Time' %}selected{% endif %}>Part-Time</option>
+          <option value="Internship" {% if job.employment_type == 'Internship' %}selected{% endif %}>Internship</option>
+          <option value="Contract" {% if job.employment_type == 'Contract' %}selected{% endif %}>Contract</option>
+        </select>
+      </div>
+
+      <div class="mb-3 input-icon-group">
+        <i class="fa fa-user-clock"></i>
+        <input type="text" name="experience_required"
+               placeholder="Experience Required (e.g. 0–1 years, Fresher)"
+               class="form-control form-control-lg"
+               value="{{ job.experience_required|default:'' }}">
+      </div>
+
+      <div class="mb-3 input-icon-group">
+        <i class="fa fa-graduation-cap"></i>
+        <input type="text" name="education_required"
+               placeholder="Education Required (e.g. B.Tech, Any Degree)"
+               class="form-control form-control-lg"
+               value="{{ job.education_required|default:'' }}">
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-md-6">
+
+      <div class="mb-3 input-icon-group">
+        <i class="fa fa-rupee-sign"></i>
+        <input type="text" name="salary_range"
+               placeholder="Salary Range (optional)"
+               class="form-control form-control-lg"
+               value="{{ job.salary_range|default:'' }}">
+      </div>
+
+      <div class="mb-3 input-icon-group">
+        <i class="fa fa-code"></i>
+        <textarea name="skills_required"
+                  placeholder="Skills Required (comma separated)"
+                  class="form-control"
+                  rows="3" required>{{ job.skills_required|default:'' }}</textarea>
+      </div>
+
+      <div class="mb-3 input-icon-group">
+        <i class="fa fa-align-left"></i>
+        <textarea name="description"
+                  placeholder="Job Description"
+                  class="form-control"
+                  rows="4" required>{{ job.description|default:'' }}</textarea>
+      </div>
+
+      <div class="mb-3 input-icon-group">
+        <i class="fa fa-gift"></i>
+        <textarea name="benefits"
+                  placeholder="Benefits (remote, stipend, certificate, insurance)"
+                  class="form-control"
+                  rows="3">{{ job.benefits|default:'' }}</textarea>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="mt-4">
+    <button type="submit" class="btn btn-success btn-lg w-100">
+      {% if job %}Update Job{% else %}Post Job{% endif %}
+    </button>
+  </div>
+
+</form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

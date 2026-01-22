@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Seeker Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root{
+    --sidebar-bg: #111;
+    --accent-yellow: #f4c542;
+    --page-bg: #f9f9f9;
+    --card-bg: #ffffff;
+    --muted: #777;
+    --sidebar-width: 260px;
+    --topbar-height: 60px;
+    --font: 'Segoe UI', sans-serif;
+    --shadow-sm: 0 2px 6px rgba(0,0,0,0.1);
+    --shadow-md: 0 6px 18px rgba(11,24,40,0.06);
+}
+
+/* ======== BODY ======== */
+body {
+    font-family: var(--font);
+    background: var(--page-bg);
+    margin: 0;
+}
+
+/* ======== SIDEBAR ======== */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: var(--accent-yellow);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.sidebar h3 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 18px;
+    color: var(--accent-yellow);
+    font-weight: 700;
+}
+
+.sidebar a,
+.sidebar .menu-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    color: var(--accent-yellow);
+    text-decoration: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.sidebar a:hover {
+    background: var(--accent-yellow);
+    color: #111;
+}
+
+.active-link {
+    background: var(--accent-yellow) !important;
+    color: #111 !important;
+}
+
+/* ======== EXPANDABLE MENU ======== */
+.menu {
+    margin-bottom: 8px;
+}
+
+.menu-title {
+    background: #111;
+    color: var(--accent-yellow);
+}
+
+.menu-title:hover {
+    background: var(--accent-yellow);
+    color: #111;
+}
+
+.menu-title i.fa-chevron-down {
+    margin-left: auto;
+    transition: transform .3s ease;
+}
+
+.rotate {
+    transform: rotate(180deg);
+}
+
+/* Submenu */
+.submenu {
+    display: none;
+    flex-direction: column;
+    padding-left: 20px;
+}
+
+.submenu.open {
+    display: flex;
+}
+
+.submenu a {
+    font-size: 14px;
+}
+
+/* ======== TOP NAVBAR ======== */
+.top-navbar {
+    position: fixed;
+    left: var(--sidebar-width);
+    right: 0;
+    top: 0;
+    height: var(--topbar-height);
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 40px;
+    font-weight: 600;
+    color: #444;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ======== CONTENT AREA ======== */
+.content {
+    margin-left: var(--sidebar-width);
+    padding: calc(var(--topbar-height) + 30px) 30px;
+}
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    padding: 20px;
+}
+
+</style>
+</head>
+
+<body>
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- ========== SIDEBAR ========== -->
+<div class="sidebar">
+    <h3><i class="fa fa-user me-2"></i>Job Seeker</h3>
+    <hr style="border-color:rgba(255,255,255,0.1)">
+
+    <a href="{% url 'jobseeker_dashboard' %}"
+       class="{% if request.resolver_match.url_name == 'jobseeker_dashboard' %}active-link{% endif %}">
+       <i class="fa fa-tachometer-alt"></i> Dashboard
+    </a>
+
+    <!-- Resume Section -->
+    <div class="menu">
+        <div class="menu-title">
+            <i class="fa fa-file-lines"></i> Resume
+            <i class="fa fa-chevron-down"></i>
+        </div>
+
+        <div class="submenu">
+            <a href="{% url 'create_resume' %}"
+               class="{% if request.resolver_match.url_name == 'create_resume' %}active-link{% endif %}">
+                <i class="fa fa-plus-circle"></i> Create Resume
+            </a>
+
+            <a href="{% url 'my_resume' %}"
+               class="{% if request.resolver_match.url_name == 'my_resume' %}active-link{% endif %}">
+                <i class="fa fa-id-card"></i> My Resumes
+            </a>
+        </div>
+    </div>
+
+    <!-- Browse Jobs -->
+    <a href="{% url 'browse_jobs' %}"
+       class="{% if request.resolver_match.url_name == 'browse_jobs' %}active-link{% endif %}">
+       <i class="fa fa-briefcase"></i> Browse Jobs
+    </a>
+
+    <!-- My Applications -->
+    <a href="{% url 'my_applications' %}"
+       class="{% if request.resolver_match.url_name == 'my_applications' %}active-link{% endif %}">
+       <i class="fa fa-paper-plane"></i> My Applications
+    </a>
+
+    <a href="{% url 'jobseeker_profile' %}"
+       class="{% if request.resolver_match.url_name == 'jobseeker_profile' %}active-link{% endif %}">
+       <i class="fa fa-user"></i> Profile
+    </a>
+    <a href="{% url 'ai_settings' %}"
+   class="{% if request.resolver_match.url_name == 'ai_settings' %}active-link{% endif %}">
+   <i class="fa fa-robot"></i> AI Settings
+</a>
+
+
+    <a href="{% url 'feedback' %}"
+       class="{% if request.resolver_match.url_name == 'feedback' %}active-link{% endif %}">
+       <i class="fa fa-comment-dots"></i> Feedback
+    </a>
+
+    <a href="{% url 'userlogout' %}" class="mt-3">
+       <i class="fa fa-sign-out-alt"></i> Logout
+    </a>
+</div>
+
+
+<!-- ========== TOP NAVBAR ========== -->
+<div class="top-navbar">
+    Welcome Job Seeker !
+</div>
+
+
+<!-- ========== CONTENT ========== -->
+<div class="content">
+    {% block content %}
+    {% endblock %}
+</div>
+
+
+<!-- ========== SIDEBAR JS ========== -->
+<script>
+document.querySelectorAll(".menu-title").forEach(menu => {
+    menu.addEventListener("click", () => {
+        let submenu = menu.parentElement.querySelector(".submenu");
+        let arrow = menu.querySelector(".fa-chevron-down");
+
+        submenu.classList.toggle("open");
+        arrow.classList.toggle("rotate");
+    });
+});
+
+// Auto-expand submenu if active link is inside
+document.querySelectorAll(".submenu").forEach(sub => {
+    if (sub.querySelector(".active-link")) {
+        sub.classList.add("open");
+        sub.parentElement.querySelector(".fa-chevron-down").classList.add("rotate");
+    }
+});
+</script>
+
+<!-- ⭐⭐⭐ ADD THIS FOR AI MATCH MODAL (Bootstrap JS) ⭐⭐⭐ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% if messages %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    {% for message in messages %}
+      Swal.fire({
+        icon: "{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% elif message.tags == 'warning' %}warning{% else %}info{% endif %}",
+        title: "{{ message.tags|title }}",
+        text: "{{ message|escapejs }}",
+        timer: 3000,
+        showConfirmButton: false
+      });
+    {% endfor %}
+  });
+</script>
+{% endif %}
+
+</body>
+</html>

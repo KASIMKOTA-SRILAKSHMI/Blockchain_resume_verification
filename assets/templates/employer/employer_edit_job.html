@@ -1,0 +1,69 @@
+{% extends "employer_base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4 p-4" style="background: #ffffff;">
+                <h2 class="mb-4 text-center">
+                    {% if job %}Edit Job{% else %}Add Job{% endif %}
+                </h2>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <!-- Job Title -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Job Title</label>
+                        <input type="text" name="title" class="form-control form-control-lg"
+                               placeholder="Enter Job Title"
+                               value="{{ job.title|default:'' }}" required>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Location</label>
+                        <input type="text" name="location" class="form-control form-control-lg"
+                               placeholder="Enter Job Location"
+                               value="{{ job.location|default:'' }}" required>
+                    </div>
+
+                    <!-- Employment Type -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Employment Type</label>
+                        <select name="employment_type" class="form-control form-control-lg" required>
+                            <option value="Full-Time" {% if job.employment_type == 'Full-Time' %}selected{% endif %}>Full-Time</option>
+                            <option value="Part-Time" {% if job.employment_type == 'Part-Time' %}selected{% endif %}>Part-Time</option>
+                            <option value="Internship" {% if job.employment_type == 'Internship' %}selected{% endif %}>Internship</option>
+                            <option value="Contract" {% if job.employment_type == 'Contract' %}selected{% endif %}>Contract</option>
+                        </select>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Job Description</label>
+                        <textarea name="description" class="form-control" rows="4"
+                                  placeholder="Write the job description..." required>{{ job.description|default:'' }}</textarea>
+                    </div>
+
+                    <!-- Skills Required -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Skills Required</label>
+                        <textarea name="skills_required" class="form-control" rows="3"
+                                  placeholder="List required skills..." required>{{ job.skills_required|default:'' }}</textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill">
+                        {% if job %}Update Job{% else %}Add Job{% endif %}
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,254 @@
+{% extends "base_user.html" %}
+{% block content %}
+
+<style>
+/* ---------- THEME ---------- */
+:root{
+  --gold:#f4c430;
+  --gold-dark:#e0af20;
+  --ok:#0b6b2d;
+  --warn:#8a6d00;
+  --bad:#8a1f1f;
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --muted:#6b7280;
+}
+
+/* ---------- LAYOUT ---------- */
+.verify-container{
+  max-width:900px;
+  margin:40px auto;
+}
+
+.verify-title{
+  font-size:26px;
+  font-weight:800;
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* ---------- STATUS BANNERS ---------- */
+.status-box{
+  border-radius:14px;
+  padding:18px 20px;
+  font-weight:700;
+  margin-bottom:24px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+
+.status-ok{
+  background:#eaf8ee;
+  color:var(--ok);
+  border-left:6px solid #16a34a;
+}
+
+.status-warn{
+  background:#fff7e6;
+  color:var(--warn);
+  border-left:6px solid var(--gold);
+}
+
+.status-bad{
+  background:#fdebea;
+  color:var(--bad);
+  border-left:6px solid #dc2626;
+}
+
+/* ---------- CARD ---------- */
+.verify-card{
+  background:var(--card);
+  border-radius:18px;
+  padding:26px;
+  box-shadow:0 14px 36px rgba(15,23,42,0.08);
+}
+
+.verify-row{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:14px;
+}
+
+.verify-label{
+  font-size:13px;
+  font-weight:700;
+  color:#374151;
+}
+
+.verify-value{
+  font-size:14px;
+  color:#111827;
+}
+
+.hash-box{
+  background:#0f172a;
+  color:#f8fafc;
+  padding:12px 14px;
+  border-radius:10px;
+  font-family:monospace;
+  font-size:13px;
+  overflow-x:auto;
+}
+
+/* ---------- METADATA ---------- */
+.meta-status{
+  margin-top:20px;
+  padding:14px;
+  border-radius:12px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.meta-ok{
+  background:#eaf8ee;
+  color:var(--ok);
+}
+
+.meta-warn{
+  background:#fff7e6;
+  color:var(--warn);
+}
+
+/* ---------- ACTIONS ---------- */
+.verify-actions{
+  margin-top:28px;
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.btn-pill{
+  border-radius:999px;
+  padding:10px 20px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  transition:.2s ease;
+}
+
+.btn-back{
+  background:#e5e7eb;
+  color:#111;
+}
+
+.btn-back:hover{ background:#d1d5db; }
+
+.btn-download{
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  color:#111;
+}
+
+.btn-download:hover{
+  transform:translateY(-1px);
+  box-shadow:0 10px 26px rgba(244,196,48,.45);
+}
+</style>
+
+<div class="verify-container">
+
+  <div class="verify-title">
+    🛡 Resume Verification Result
+  </div>
+
+  <!-- STATUS -->
+  {% if file_verified and not metadata_changed %}
+    <div class="status-box status-ok">
+      ✅ AUTHENTIC — Resume file and metadata are intact
+    </div>
+
+  {% elif file_verified and metadata_changed %}
+    <div class="status-box status-warn">
+      ⚠️ METADATA CHANGED — File is authentic, but name/size was modified
+    </div>
+
+  {% else %}
+    <div class="status-box status-bad">
+      ❌ TAMPERED — Resume file hash mismatch detected
+    </div>
+  {% endif %}
+
+  <!-- DETAILS -->
+  <div class="verify-card">
+
+    <div class="verify-row">
+      <div class="verify-label">File Name</div>
+      <div class="verify-value">{{ resume.original_filename }}</div>
+    </div>
+
+    <div class="verify-row">
+      <div class="verify-label">Recomputed File Hash (SHA-256)</div>
+      <div class="hash-box">{{ recomputed_hash }}</div>
+    </div>
+
+    <div class="verify-row">
+      <div class="verify-label">Stored Local Hash</div>
+      <div class="hash-box">{{ resume.local_hash }}</div>
+    </div>
+
+    <div class="verify-row">
+      <div class="verify-label">On-Chain Hash</div>
+      <div class="hash-box">{{ resume.onchain_hash|default:"—" }}</div>
+    </div>
+
+    <div class="verify-row">
+      <div class="verify-label">Transaction Hash</div>
+      <div class="hash-box">{{ resume.tx_hash|default:"—" }}</div>
+    </div>
+
+    <div class="verify-row">
+      <div class="verify-label">Blockchain Details</div>
+      <div class="verify-value">
+        Block: {{ resume.block_number|default:"—" }} |
+        Gas Used: {{ resume.gas_used|default:"—" }} |
+        Gas Limit: {{ resume.gas_limit|default:"—" }}
+      </div>
+    </div>
+
+    <div class="verify-row">
+      <div class="verify-label">Network</div>
+      <div class="verify-value">{{ resume.chain_name|default:"—" }}</div>
+    </div>
+
+    <div class="verify-row">
+      <div class="verify-label">Uploaded At</div>
+      <div class="verify-value">
+        {{ resume.uploaded_at|date:"M d, Y H:i" }}
+      </div>
+    </div>
+
+    <!-- METADATA STATUS -->
+    {% if metadata_changed %}
+      <div class="meta-status meta-warn">
+        ⚠️ Metadata modified after upload
+      </div>
+    {% else %}
+      <div class="meta-status meta-ok">
+        ✅ Metadata intact
+      </div>
+    {% endif %}
+
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="verify-actions">
+    <a href="/my-resume/?type=uploaded" class="btn-pill btn-back">
+      ← Back
+    </a>
+
+    <a href="{{ resume.file.url }}" target="_blank" class="btn-pill btn-download">
+      ⬇ Open / Download
+    </a>
+  </div>
+
+</div>
+
+{% endblock %}

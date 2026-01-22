@@ -1,0 +1,264 @@
+{% extends "employer_base.html" %}
+{% block content %}
+<style>
+:root {
+    --accent: #f4c430;
+    --accent-dark: #e9b720;
+    --muted: #6b7280;
+    --text: #111827;
+    --card-radius: 16px;
+    --card-shadow: 0 8px 26px rgba(15,23,42,0.06);
+    --card-shadow-hover: 0 16px 40px rgba(15,23,42,0.12);
+}
+
+/* Job Card Layout (same left yellow bar as dashboard) */
+.job-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: var(--card-radius);
+    border: 1px solid #f3f4f6;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    padding: 22px 26px 22px 38px; /* spacing after left bar */
+    transition: 0.22s ease;
+}
+
+/* Yellow accent bar on the left */
+.job-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 8px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+    border-radius: 0 6px 6px 0;
+}
+
+/* Hover effect */
+.job-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+/* Title */
+.job-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+}
+
+/* Type Badge */
+.job-type {
+    background: #fff4d1;
+    color: #b98500;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+/* Location */
+.job-location {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Section labels */
+.job-card strong {
+    color: #1f2937;
+}
+
+/* Buttons */
+.btn-sm {
+    font-weight: 600;
+    border-radius: 8px !important;
+}
+
+.btn-primary.btn-sm {
+    background: linear-gradient(90deg, #95b4ff, #4f7de3);
+    border: none;
+}
+.btn-primary.btn-sm:hover {
+    filter: brightness(0.93);
+}
+
+.btn-danger.btn-sm {
+    background: #ff6b6b;
+    border: none;
+}
+.btn-danger.btn-sm:hover {
+    background: #e84545;
+}
+
+/* Page title */
+h2.mb-4 {
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Add Job button */
+.btn-success {
+    
+    background: #000;
+    color: #f8cf49ff;
+    border: none;
+    font-weight: 600;
+    border-radius: 10px;
+}
+.btn-success:hover {
+     background: #f1c637ff ;
+    color: #000;}
+.job-collapse {
+    max-height: 80px; /* controls preview height */
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.job-collapse.expanded {
+    max-height: 2000px;
+}
+
+.read-more {
+    color: #2563eb;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 6px;
+    display: inline-block;
+}
+
+</style>
+
+<h2 class="mb-4">My Job Postings</h2>
+<a href="{% url 'employer_add_job' %}" class="btn btn-success mb-4">Add Job</a>
+
+{% if jobs %}
+    <div class="job-list">
+        {% for job in jobs %}
+        <div class="job-card mb-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h4 class="job-title">{{ job.title }}</h4>
+        <span class="job-type">{{ job.employment_type }}</span>
+    </div>
+
+    <!-- Location -->
+    <p class="job-location mb-2">
+        <i class="fa fa-map-marker-alt me-1"></i> {{ job.location }}
+    </p>
+
+    <!-- Description -->
+   <!-- COLLAPSIBLE CONTENT -->
+<div id="job-{{ job.id }}" class="job-collapse">
+
+    <!-- Description -->
+    <p class="mb-2">
+        <strong>Description:</strong><br>
+        {{ job.description }}
+    </p>
+
+    <!-- Requirements -->
+    <p class="mb-3">
+        <strong>Requirements:</strong><br>
+        {{ job.skills_required }}
+    </p>
+
+    {% if job.experience_required %}
+    <p class="mb-2">
+        <strong>Experience Required:</strong><br>
+        {{ job.experience_required }}
+    </p>
+    {% endif %}
+
+    {% if job.education_required %}
+    <p class="mb-2">
+        <strong>Education Required:</strong><br>
+        {{ job.education_required }}
+    </p>
+    {% endif %}
+
+    {% if job.salary_range %}
+    <p class="mb-2">
+        <strong>Salary Range:</strong><br>
+        {{ job.salary_range }}
+    </p>
+    {% endif %}
+
+    {% if job.benefits %}
+    <p class="mb-2">
+        <strong>Benefits:</strong><br>
+        {{ job.benefits }}
+    </p>
+    {% endif %}
+
+    <p class="mb-1">
+        <strong>Posted On:</strong>
+        {{ job.posted_at|date:"d M Y, h:i A" }}
+    </p>
+
+    <p class="mb-2">
+        <strong>Last Updated:</strong>
+        {{ job.updated_at|date:"d M Y, h:i A" }}
+    </p>
+
+    <p class="mb-3">
+        <strong>Status:</strong>
+        {% if job.is_active %}
+            <span class="badge bg-success">Active</span>
+        {% else %}
+            <span class="badge bg-danger">Inactive</span>
+        {% endif %}
+    </p>
+
+</div>
+
+<!-- READ MORE -->
+<span class="read-more"
+      onclick="toggleJob('{{ job.id }}', this)">
+    Read more
+</span>
+
+
+<!-- Blockchain Hash -->
+
+
+    <!-- Edit / Delete -->
+    <div class="d-flex justify-content-end gap-2">
+        <a href="{% url 'employer_edit_job' job.id %}"
+           class="btn btn-primary btn-sm">
+            Edit
+        </a>
+        <form method="post" action="{% url 'employer_delete_job' job.id %}" class="d-inline">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger btn-sm"
+          onclick="return confirm('Are you sure you want to deactivate this job?');">
+    Delete
+  </button>
+</form>
+
+    </div>
+
+</div>
+
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No jobs posted yet.</p>
+{% endif %}
+<script>
+function toggleJob(jobId, el) {
+    const box = document.getElementById('job-' + jobId);
+
+    if (box.classList.contains('expanded')) {
+        box.classList.remove('expanded');
+        el.innerText = 'Read more';
+    } else {
+        box.classList.add('expanded');
+        el.innerText = 'Show less';
+    }
+}
+</script>
+
+{% endblock %}

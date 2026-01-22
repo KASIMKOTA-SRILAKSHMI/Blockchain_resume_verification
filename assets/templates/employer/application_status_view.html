@@ -1,0 +1,186 @@
+{% extends "employer_base.html" %}
+{% block content %}
+
+<style>
+/* ======= CARD WRAPPER ======= */
+.status-wrapper {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.08);
+    border: 1px solid #f1f1f1;
+    position: relative;
+}
+
+/* GOLD LEFT ACCENT BAR */
+.status-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(180deg, #f4c430, #e4b61e);
+}
+
+/* ===== HEADER ===== */
+.status-header {
+    background: #fdf7df;
+    /* light soft yellow tint */
+    padding: 18px 24px;
+    border-bottom: 1px solid #f4e9bd;
+}
+
+.status-header h4 {
+    margin: 0;
+    font-weight: 700;
+    color: #111;
+}
+
+/* ===== TABLE ===== */
+.status-table {
+    margin: 0;
+    margin-left: 12px;
+}
+
+.status-table thead th {
+    background: #fff9e6;
+    color: #444;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    border-bottom: 2px solid #f2d98c !important;
+}
+
+.status-table tbody tr {
+    transition: 0.25s ease;
+    
+}
+
+.status-table tbody tr:hover {
+    background: #fafafa;
+    transform: translateX(4px);
+}
+
+/* ===== BADGES ===== */
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.badge-accepted {
+    background: #d6f8d6;
+    color: #117b1c;
+}
+
+.badge-rejected {
+    background: #ffe3e3;
+    color: #c90000;
+}
+
+.badge-shortlisted {
+    background: #fff4d6;
+    color: #b88a00;
+}
+
+.badge-pending {
+    background: #ececec;
+    color: #555;
+}
+
+/* ===== BUTTONS ===== */
+.view-btn {
+    background: #111;
+    color: #f4c430;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.view-btn:hover {
+    background: #000;
+    color: #f4c430;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+</style>
+
+
+
+
+
+<div class="status-wrapper mb-5">
+
+    <!-- SECTION HEADER -->
+    <div class="status-header">
+        <h4 class="mb-0">Applications Summary</h4>
+    </div>
+
+    <table class="table table-hover status-table">
+        <thead>
+            <tr>
+                
+                <th>Applicant</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Job Title</th>
+                <th>Applied At</th>
+                <th>Status</th>
+                <th>Resume</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for app in all_apps %}
+            <tr>
+               
+                <td>{{ app.full_name }}</td>
+                <td>{{ app.email }}</td>
+                <td>{{ app.phone }}</td>
+                <td>{{ app.job.title }}</td>
+                <td>{{ app.applied_at|date:"M d, Y" }}</td>
+
+                <td>
+                    {% if app.status == "Accepted" %}
+                        <span class="status-badge badge-accepted">Accepted</span>
+                    {% elif app.status == "Rejected" %}
+                        <span class="status-badge badge-rejected">Rejected</span>
+                    {% elif app.status == "Shortlisted" %}
+                        <span class="status-badge badge-shortlisted">Shortlisted</span>
+                    {% else %}
+                        <span class="status-badge badge-pending">Pending</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                   {% if app.resume_obj %}
+              <a class="btn-view"
+                 href="{% url 'resume_pdf' app.resume_obj.pk %}?app_id={{ app.application_id }}"
+                 target="_blank">
+                <i class="fa fa-file-pdf"></i> View
+              </a>
+             {% elif app.uploaded_resume %}
+      <!-- Uploaded Blockchain Resume -->
+      <a class="btn-view"
+         href="{{ app.uploaded_resume.file.url }}"
+         target="_blank">
+        <i class="fa fa-file-pdf"></i> View
+      </a>
+    {% endif %}
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="8" class="text-center text-muted py-4">No applications found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

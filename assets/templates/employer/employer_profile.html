@@ -1,0 +1,117 @@
+{% extends "employer_base.html" %}
+{% block content %}
+
+<style>
+/* ====== THEME VARIABLES ====== */
+:root {
+    --gold: #f4c430;
+    --gold-dark: #e0b220;
+    --card-bg: #ffffff;
+    --muted: #6b7280;
+    --radius: 18px;
+    --shadow: 0 8px 28px rgba(15,23,42,0.08);
+    --shadow-hover: 0 14px 40px rgba(15,23,42,0.14);
+}
+
+/* ====== PROFILE CARD ====== */
+.profile-wrapper {
+    max-width: 650px;
+    background: var(--card-bg);
+    margin: auto;
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #f1f1f1;
+    transition: .25s ease;
+}
+
+.profile-wrapper:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ====== PROFILE IMAGE ====== */
+.profile-image {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--gold);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* ====== LABEL + VALUE ====== */
+.profile-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.profile-value {
+    font-size: 15px;
+    color: #111827;
+    font-weight: 500;
+}
+
+/* ====== GOLD LINE SEPARATOR ====== */
+.separator {
+    height: 3px;
+    width: 80px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+    border-radius: 50px;
+    margin: 14px 0 20px 0;
+}
+
+/* ====== EDIT BUTTON ====== */
+.btn-edit {
+    background: var(--gold);
+    color: #111;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 10px;
+    transition: .25s;
+}
+
+.btn-edit:hover {
+    background: var(--gold-dark);
+    color: #111;
+}
+</style>
+
+
+<h2 class="fw-bold mb-4" style="color:#111;">Employer Profile</h2>
+
+<div class="profile-wrapper">
+
+    <!-- Profile Image -->
+    <div class="text-center mb-4">
+        {% if employer.image %}
+            <img src="{{ employer.image.url }}" class="profile-image">
+        {% else %}
+            <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" class="profile-image">
+        {% endif %}
+    </div>
+
+    <div class="separator"></div>
+
+    <!-- Profile Info -->
+    <p><span class="profile-label">Name:</span> 
+       <span class="profile-value">{{ employer.name }}</span></p>
+
+    <p><span class="profile-label">Company:</span> 
+       <span class="profile-value">{{ employer.company_name }}</span></p>
+
+    <p><span class="profile-label">Contact:</span> 
+       <span class="profile-value">{{ employer.contact }}</span></p>
+
+    <p><span class="profile-label">Address:</span> 
+       <span class="profile-value">{{ employer.address }}</span></p>
+
+    <!-- Edit Button -->
+    <a href="{% url 'employer_edit_profile' %}" class="btn btn-edit w-100 mt-3">
+        Edit Profile
+    </a>
+
+</div>
+
+{% endblock %}

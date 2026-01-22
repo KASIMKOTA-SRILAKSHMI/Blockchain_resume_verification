@@ -1,0 +1,26 @@
+
+
+  ------------------------------------------------------------------------------------------------------------------------
+  | **S.No** | Feature Name                            | Description                                                     |
+  ------------------------------------------------------------------------------------------------------------------------
+  | 1        | Secure Resume Creation & Upload         | Jobseeker creates or uploads resume and it is securely stored   |
+  |          | (Blockchain-Based)                      | on blockchain for a tamper-proof record                         |
+  ------------------------------------------------------------------------------------------------------------------------
+  | 2        | AI-Based Job Matching & Search          | Jobseeker searches jobs using AI by selecting created or        |
+  |          |                                         | uploaded resume to get match score, where AI explains the match |
+  |          |                                         | by comparing job description with resume skills                 |
+  ------------------------------------------------------------------------------------------------------------------------
+  | 3        | AI Readiness Analysis                   | After applying for a job, candidate can check readiness score   |
+  |          |                                         | for each role with AI explanation showing strengths, areas to   |
+  |          |                                         | improve, and resume risk signals                                |
+  ------------------------------------------------------------------------------------------------------------------------
+  | 4        | Blockchain Resume Verification &        | Employer verifies job applications using blockchain and         |
+  |          | AI Recommendation                       | receives AI recommendations for tampered resumes                |
+  ------------------------------------------------------------------------------------------------------------------------
+  | 5        | AI Clarification Request                | For tampered resume fields, AI generates clarification          |
+  |          |                                         | questions and sends requests to jobseeker; jobseeker submits    |
+  |          |                                         | answers, and employer can review the responses                  |
+  ------------------------------------------------------------------------------------------------------------------------
+  | 6        | AI Eligibility Assessment               | For each job application, employer receives AI-based            |
+  |          |                                         | eligibility score with identified resume strengths and gaps     |
+  ------------------------------------------------------------------------------------------------------------------------

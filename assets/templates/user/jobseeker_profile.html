@@ -1,0 +1,298 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+  :root{
+    --bg:#f5f6fa;
+    --card:#ffffff;
+    --muted:#6b7280;
+    --accent:#f4c542;
+    --accent-dark:#e0af20;
+    --shadow:0 10px 30px rgba(0,0,0,0.08);
+    --radius:14px;
+    --max-w:980px;
+    --text:#222;
+  }
+
+  body { background:var(--bg); }
+
+  .profile-wrapper {
+    width:100%;
+    display:flex;
+    justify-content:center;
+    padding:34px 16px;
+  }
+
+  .right-profile {
+    background:var(--card);
+    padding:28px;
+    border-radius:var(--radius);
+    width:100%;
+    max-width:var(--max-w);
+    box-shadow:var(--shadow);
+    border:1px solid rgba(0,0,0,0.05);
+  }
+
+  .profile-header {
+    text-align:center;
+    margin-bottom:20px;
+  }
+
+  /* REMOVE TEXT STYLING → back to normal */
+  .profile-header h3 {
+    font-size:22px;
+    font-weight:600;
+    color:var(--text);
+    margin:0;
+  }
+
+  /* grid */
+  .form-grid {
+    display:grid;
+    grid-template-columns:260px 1fr;
+    gap:25px;
+  }
+
+  /* avatar */
+  .left-col { text-align:center; }
+
+  #profile-pic {
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:3px solid var(--accent);
+    object-fit:cover;
+  }
+
+  #change-pic {
+    margin-top:10px;
+    display:none;
+    color:var(--text);
+    font-size:14px;
+  }
+
+  /* fields grid */
+  .fields-col {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+  }
+
+  /* REMOVE TEXT STYLING from labels */
+  .form-group label {
+    font-size:14px;
+    font-weight:500;
+    color:var(--text);
+  }
+
+  .form-group { display:flex; flex-direction:column; gap:6px; }
+
+  /* inputs */
+  .input {
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    background:#fafafa;
+    font-size:14px;
+    color:#333;
+  }
+
+  .input[disabled] { background:#f2f2f2; color:#777; }
+
+  .full-span { grid-column:1 / -1; }
+
+  /* SKILLS chips */
+  .skill-chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip {
+    background:#f4c54233;
+    border:1px solid var(--accent);
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:14px;
+    color:#222;
+  }
+
+  .helper { color:#777; font-size:13px; }
+
+  /* buttons */
+  .button-group {
+    text-align:center;
+    margin-top:20px;
+  }
+
+  #edit-btn, #save-btn {
+    padding:10px 22px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    font-size:14px;
+  }
+
+  #edit-btn {
+    background:#e0e0e0;
+    color:#333;
+  }
+#edit-btn {
+    background: transparent;
+    color: #f4c542;
+    border: 2px solid #f4c542;
+    padding: 10px 26px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#edit-btn:hover {
+    background: #f4c542;
+    color: black;
+}
+
+  #save-btn {
+    display:none;
+    background:var(--accent);
+    color:#111;
+  }
+
+  #save-btn:hover { background:var(--accent-dark); }
+
+  @media(max-width:850px){
+    .form-grid{ grid-template-columns:1fr; }
+    .fields-col{ grid-template-columns:1fr; }
+    .full-span{ grid-column:auto; }
+  }
+ 
+
+</style>
+
+<div class="profile-wrapper">
+  <div class="right-profile">
+
+    <div class="profile-header">
+      <h3>My Profile</h3>
+    </div>
+
+    <form id="profile-form" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="form-grid">
+
+        <!-- LEFT -->
+        <div class="left-col">
+          <label for="image-upload">
+            {% if i.user_image %}
+            <img id="profile-pic" src="{{ i.user_image.url }}">
+            {% else %}
+            <img id="profile-pic" src="{% static 'images/default_profile.png' %}">
+            {% endif %}
+          </label>
+
+          <input type="file" id="image-upload" name="profilepic" accept="image/*" style="display:none;" disabled>
+          <div id="change-pic">Change Profile Picture</div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="fields-col">
+
+          <div class="form-group">
+            <label>Name</label>
+            <input class="input" type="text" name="username" value="{{ i.user_name }}" disabled>
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input class="input" type="email" name="email" value="{{ i.user_email }}" disabled>
+          </div>
+
+          <div class="form-group">
+            <label>Age</label>
+            <input class="input" type="number" name="age" value="{{ i.user_age }}" disabled>
+          </div>
+
+          <div class="form-group">
+            <label>Address</label>
+            <input class="input" type="text" name="address" value="{{ i.user_address }}" disabled>
+          </div>
+
+          <div class="form-group">
+            <label>Phone</label>
+            <input class="input" type="text" name="mobile_number" value="{{ i.user_contact }}" disabled>
+          </div>
+
+          <div class="form-group">
+            <label>Highest Qualification</label>
+            <input class="input" type="text" name="highest_qualification" value="{{ i.highest_qualification }}" disabled>
+          </div>
+
+          <div class="form-group">
+            <label>Experience Type</label>
+            <input class="input" type="text" name="experience_type" value="{{ i.experience_type }}" disabled>
+          </div>
+
+          <div class="form-group full-span">
+            <label>Skills</label>
+
+            <div id="skillsChips" class="skill-chips">
+              {% if i.skills %}
+              <div class="chip">{{ i.skills }}</div>
+              {% else %}
+              <div class="helper">No skills added</div>
+              {% endif %}
+            </div>
+
+            <input id="skillsInput" class="input" type="text" name="skills" value="{{ i.skills }}" style="display:none;" disabled>
+          </div>
+
+          <div class="form-group full-span">
+            <label>Password</label>
+            <input class="input" type="password" name="password" value="{{ i.user_password }}" disabled id="password">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button type="button" id="edit-btn">Edit</button>
+        <button type="submit" id="save-btn">Save</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+
+<script>
+  const editBtn = document.getElementById("edit-btn");
+  const saveBtn = document.getElementById("save-btn");
+  const fileInput = document.getElementById("image-upload");
+  const changePic = document.getElementById("change-pic");
+  const inputs = document.querySelectorAll(".input");
+  const skillsChips = document.getElementById("skillsChips");
+  const skillsInput = document.getElementById("skillsInput");
+
+  editBtn.addEventListener("click", ()=>{
+    inputs.forEach(input => input.disabled=false);
+    fileInput.disabled=false;
+    changePic.style.display="block";
+    skillsChips.style.display="none";
+    skillsInput.style.display="block";
+    editBtn.style.display="none";
+    saveBtn.style.display="inline-block";
+  });
+
+  fileInput.addEventListener("change", e=>{
+    const f = e.target.files[0];
+    if(f){
+      const reader=new FileReader();
+      reader.onload = ev => {
+        document.getElementById("profile-pic").src = ev.target.result;
+      }
+      reader.readAsDataURL(f);
+    }
+  });
+</script>
+
+{% endblock %}

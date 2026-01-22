@@ -1,0 +1,137 @@
+{
+	"compiler": {
+		"version": "0.8.18+commit.87f61d96"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "anchorer",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "userHash",
+						"type": "bytes32"
+					},
+					{
+						"indexed": false,
+						"internalType": "bytes32",
+						"name": "vcHash",
+						"type": "bytes32"
+					}
+				],
+				"name": "EntryAdded",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "userHash",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "vcHash",
+						"type": "bytes32"
+					}
+				],
+				"name": "addEntry",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"name": "entries",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "anchorer",
+						"type": "address"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "userHash",
+						"type": "bytes32"
+					}
+				],
+				"name": "getEntry",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"ResumeAnchor.sol": "ResumeAnchor"
+		},
+		"evmVersion": "paris",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"ResumeAnchor.sol": {
+			"keccak256": "0x934e45ba77dbb90bace714919b0701ce30ea9f01648874390e6eee41167b5dfd",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://5ac5932c098c68be103247ae01ddfe27c1ea84081af3c6f305aa64093f2f4219",
+				"dweb:/ipfs/QmTrQLQJZjjZuuaJwc255xSTFffeBezFpKQuVPKvaSr4NA"
+			]
+		}
+	},
+	"version": 1
+}

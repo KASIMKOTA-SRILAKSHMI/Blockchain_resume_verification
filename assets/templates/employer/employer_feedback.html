@@ -1,0 +1,164 @@
+{% extends "employer_base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="feedback-card">
+        
+        <h2 class="feedback-title">Give Feedback</h2>
+
+        <form method="POST" id="feedbackForm">
+            {% csrf_token %}
+
+            <!-- Rating -->
+            <label class="form-label fw-semibold">Rating</label>
+            <div class="star-rating mb-3">
+                <span class="star" data-value="5">&#9733;</span>
+                <span class="star" data-value="4">&#9733;</span>
+                <span class="star" data-value="3">&#9733;</span>
+                <span class="star" data-value="2">&#9733;</span>
+                <span class="star" data-value="1">&#9733;</span>
+            </div>
+            <input type="hidden" name="rating" id="ratingInput">
+
+            <!-- Review -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Review</label>
+                <textarea name="review" 
+                          class="form-control" 
+                          rows="3" 
+                          placeholder="Write your feedback..."></textarea>
+            </div>
+
+            <button type="submit" 
+                    class="btn btn-warning text-dark fw-bold w-100 mt-2">
+                Submit Feedback
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Star Rating CSS -->
+<style>
+:root {
+    --accent: #f4c430;
+    --accent-dark: #e9b720;
+    --muted: #6b7280;
+    --text: #111827;
+    --card-radius: 18px;
+    --card-shadow: 0 8px 26px rgba(15,23,42,0.06);
+    --card-shadow-hover: 0 16px 40px rgba(15,23,42,0.12);
+}
+
+/* Feedback card with TOP yellow accent */
+.feedback-card {
+    background: #ffffff;
+    border-radius: var(--card-radius);
+    padding: 34px 32px 28px 32px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid #f1f1f1;
+    max-width: 700px;
+    margin: auto;
+    position: relative;
+    transition: 0.25s ease;
+}
+
+/* Yellow top bar */
+.feedback-card::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 24px;
+    right: 24px;
+    height: 6px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+    border-radius: 999px;
+}
+
+.feedback-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+/* Title */
+.feedback-title {
+    margin-top: 18px; /* pushed down from top accent */
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 24px;
+    color: var(--text);
+}
+
+/* Textarea & Inputs */
+.form-control {
+    border-radius: 12px !important;
+    background: #fafafa;
+    border: 1px solid #e6e6e6;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(244,196,48,0.18);
+}
+
+/* Star Rating */
+.star-rating {
+    display: flex;
+    font-size: 2.2rem;
+    cursor: pointer;
+    flex-direction: row-reverse;
+    gap: 6px;
+}
+
+.star-rating .star {
+    color: #d2d2d2;
+    transition: 0.2s ease;
+}
+
+.star-rating .star.selected,
+.star-rating .star.hover {
+    color: var(--accent);
+    text-shadow: 0px 2px 8px rgba(244,196,48,0.4);
+}
+
+/* Submit button */
+.btn-warning {
+    background: linear-gradient(90deg,#f4c430,#e9b720) !important;
+    border: none !important;
+    padding: 12px !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    box-shadow: 0 8px 22px rgba(244,196,48,0.25) !important;
+}
+
+.btn-warning:hover {
+    filter: brightness(0.95);
+}
+</style>
+
+
+<!-- Star Rating JS -->
+<script>
+const stars = document.querySelectorAll('.star-rating .star');
+const ratingInput = document.getElementById('ratingInput');
+
+stars.forEach(star => {
+    star.addEventListener('mouseover', () => highlightStars(star.dataset.value));
+    star.addEventListener('mouseout', () => highlightStars(ratingInput.value));
+    star.addEventListener('click', () => {
+        ratingInput.value = star.dataset.value;
+        highlightStars(ratingInput.value);
+    });
+});
+
+function highlightStars(value) {
+    stars.forEach(star => {
+        if (star.dataset.value <= value) star.classList.add('selected');
+        else star.classList.remove('selected');
+    });
+}
+</script>
+
+{% endblock %}

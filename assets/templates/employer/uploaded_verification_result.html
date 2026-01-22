@@ -1,0 +1,229 @@
+{% extends "employer_base.html" %}
+{% block content %}
+
+<style>
+:root{
+  --gold:#f4c430;
+  --gold-dark:#e0af20;
+  --ok:#0b6b2d;
+  --bad:#8a1f1f;
+  --card:#ffffff;
+  --muted:#6b7280;
+}
+
+/* Layout */
+.verify-wrap{
+  max-width:900px;
+  margin:32px auto;
+}
+
+/* Title */
+.verify-title{
+  font-size:26px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+/* Status banner */
+.status-box{
+  border-radius:14px;
+  padding:18px 22px;
+  font-weight:800;
+  margin-bottom:24px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 8px 22px rgba(0,0,0,.10);
+}
+
+.status-ok{
+  background:#eaf8ee;
+  color:var(--ok);
+  border-left:6px solid #16a34a;
+}
+
+.status-bad{
+  background:#fdebea;
+  color:var(--bad);
+  border-left:6px solid #dc2626;
+}
+
+/* Card */
+.verify-card{
+  background:var(--card);
+  border-radius:18px;
+  padding:26px;
+  box-shadow:0 14px 36px rgba(15,23,42,.08);
+}
+
+/* Rows */
+.verify-row{
+  margin-bottom:16px;
+}
+
+.verify-label{
+  font-size:13px;
+  font-weight:700;
+  color:#374151;
+  margin-bottom:6px;
+}
+
+.verify-value{
+  font-size:14px;
+  color:#111827;
+}
+
+.hash-box{
+  background:#0f172a;
+  color:#f8fafc;
+  padding:12px 14px;
+  border-radius:10px;
+  font-family:monospace;
+  font-size:13px;
+  overflow-x:auto;
+}
+
+/* Blockchain section */
+.chain-box{
+  margin-top:24px;
+  padding-top:18px;
+  border-top:1px dashed #e5e7eb;
+}
+
+.chain-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+
+.chain-item{
+  background:#f9fafb;
+  padding:14px;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(15,23,42,.06);
+}
+
+/* Actions */
+.verify-actions{
+  margin-top:28px;
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.btn-pill{
+  border-radius:999px;
+  padding:10px 22px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  transition:.2s ease;
+}
+
+.btn-back{
+  background:#e5e7eb;
+  color:#111;
+}
+
+.btn-back:hover{ background:#d1d5db; }
+
+.btn-open{
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  color:#111;
+}
+
+.btn-open:hover{
+  transform:translateY(-1px);
+  box-shadow:0 10px 26px rgba(244,196,48,.45);
+}
+</style>
+
+<div class="verify-wrap">
+
+  <!-- TITLE -->
+  <div class="verify-title">
+    🛡 Uploaded Resume Verification
+  </div>
+
+  <!-- STATUS -->
+  {% if verified %}
+    <div class="status-box status-ok">
+      ✔ AUTHENTIC — Resume file matches blockchain record
+    </div>
+  {% else %}
+    <div class="status-box status-bad">
+      ⚠ TAMPERED — Resume hash mismatch detected
+    </div>
+  {% endif %}
+
+  <!-- DETAILS CARD -->
+  <div class="verify-card">
+
+    <div class="verify-row">
+      <div class="verify-label">File Name</div>
+      <div class="verify-value">{{ uploaded_resume.original_filename }}</div>
+    </div>
+
+    <div class="verify-row">
+      <div class="verify-label">Current Local Hash</div>
+      <div class="hash-box">{{ live_hash }}</div>
+    </div>
+
+    <div class="verify-row">
+      <div class="verify-label">On-Chain Hash</div>
+      <div class="hash-box">{{ onchain_hash|default:"—" }}</div>
+    </div>
+
+    {% if tx_details %}
+    <!-- BLOCKCHAIN -->
+    <div class="chain-box">
+      <div class="verify-label" style="margin-bottom:12px;">
+        Blockchain Transaction Details
+      </div>
+
+      <div class="chain-grid">
+        <div class="chain-item">
+          <strong>Block Number</strong><br>
+          {{ tx_details.block_number }}
+        </div>
+        <div class="chain-item">
+          <strong>Gas Used</strong><br>
+          {{ tx_details.gas_used }}
+        </div>
+        <div class="chain-item">
+          <strong>Gas Limit</strong><br>
+          {{ tx_details.gas_limit }}
+        </div>
+        <div class="chain-item">
+          <strong>From</strong><br>
+          <small>{{ tx_details.from_address }}</small>
+        </div>
+        <div class="chain-item">
+          <strong>To</strong><br>
+          <small>{{ tx_details.to_address }}</small>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="verify-actions">
+    <a href="{% url 'employer_applications' %}" class="btn-pill btn-back">
+      ← Back to Applications
+    </a>
+
+    <a href="{{ uploaded_resume.file.url }}" target="_blank" class="btn-pill btn-open">
+      📄 Open Resume
+    </a>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,413 @@
+{% extends 'base_user.html' %}
+{% block content %}
+
+<style>
+/* ================= THEME ================= */
+:root{
+  --brand-yellow: #f4c430;
+  --brand-yellow-dark: #e0b324;
+  --brand-black: #0b0b0b;
+  --brand-dark: #111827;
+  --muted: #6b7280;
+  --card-bg: #ffffff;
+  --radius-lg: 18px;
+}
+
+/* ================= PAGE ================= */
+.container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.page-heading {
+  font-weight: 800;
+  color: var(--brand-black);
+  font-size: 1.6rem;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.page-heading .count {
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* ================= LIST ================= */
+.list-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+/* ================= CARD ================= */
+.resume-card {
+  background: linear-gradient(180deg,#ffffff,#fcfcfc);
+  border-left: 6px solid var(--brand-yellow);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.resume-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(0,0,0,0.14);
+}
+
+/* ================= TOP ================= */
+.resume-top {
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+/* ================= LEFT ================= */
+.resume-info {
+  display:flex;
+  gap:14px;
+  align-items:center;
+  flex:1;
+}
+
+.resume-avatar {
+  width:62px;
+  height:62px;
+  border-radius:14px;
+  background: linear-gradient(135deg,#111,#1f2937);
+  color: var(--brand-yellow);
+  font-weight:900;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 0 0 3px rgba(244,196,48,0.25);
+}
+
+.resume-name {
+  font-size:1.15rem;
+  font-weight:700;
+  color:#000;
+}
+.resume-title {
+  font-size:0.95rem;
+  color:var(--muted);
+}
+
+.info-row {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
+.small-muted {
+  font-size:0.9rem;
+  color:var(--muted);
+}
+
+/* ================= RIGHT ================= */
+.resume-right {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:8px;
+}
+
+/* TX badge */
+.tx-badge {
+  background: rgba(244,196,48,0.14);
+  color:#9a6b00;
+  font-weight:800;
+  padding:6px 10px;
+  border-radius:8px;
+  border:1px solid rgba(244,196,48,0.35);
+  font-size:0.9rem;
+}
+
+/* version */
+.version-badge {
+  background:#f3f4f6;
+  border-radius:10px;
+  padding:6px 12px;
+  font-weight:700;
+  font-size:0.85rem;
+}
+
+/* ================= BUTTONS ================= */
+.resume-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:8px;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:0.9rem;
+  text-decoration:none;
+  transition:.15s;
+}
+
+/* View */
+.btn-primary {
+  background:#000;
+  color:var(--brand-yellow);
+  border:1px solid rgba(244,196,48,0.4);
+}
+.btn-primary:hover {
+  background:#000;
+  transform:translateY(-2px);
+}
+
+/* Edit */
+.btn-warning {
+  background:var(--brand-yellow);
+  color:#000;
+}
+.btn-warning:hover {
+  background:var(--brand-yellow-dark);
+}
+
+/* Verify */
+.btn-success {
+  background:#16a34a;
+  color:#fff;
+}
+.btn-success:hover {
+  background:#15803d;
+}
+
+/* Download */
+.btn-secondary {
+  background:#fff;
+  color:#000;
+  border:2px solid #000;
+}
+.btn-secondary:hover {
+  background:#000;
+  color:var(--brand-yellow);
+}
+
+/* ================= VERSION HISTORY ================= */
+.version-row {
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed rgba(0,0,0,0.08);
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.btn-outline-secondary {
+  padding:6px 10px;
+  border-radius:8px;
+  border:1px solid rgba(0,0,0,0.12);
+  font-size:0.85rem;
+  font-weight:700;
+  color:#555;
+}
+.btn-outline-secondary:hover {
+  color:#000;
+  border-color:#000;
+}
+
+/* ================= EMPTY ================= */
+.card-empty {
+  background:#fff;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:780px){
+  .resume-right { align-items:flex-start; }
+}
+</style>
+
+<div class="container">
+
+  <!-- ================= HEADER ================= -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
+
+    <h2 class="page-heading">
+      My Resumes
+      <span class="count">
+        {% if resume_type == "uploaded" %}
+          ({{ uploaded_resumes|length }})
+        {% else %}
+          ({{ latest_resumes|length }})
+        {% endif %}
+      </span>
+    </h2>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="?type=created"
+         class="btn {% if resume_type != 'uploaded' %}btn-primary{% else %}btn-secondary{% endif %}">
+        Created Resumes
+      </a>
+
+      <a href="?type=uploaded"
+         class="btn {% if resume_type == 'uploaded' %}btn-primary{% else %}btn-secondary{% endif %}">
+        Uploaded Resumes
+      </a>
+
+      <a href="{% url 'create_resume' %}" class="btn btn-warning">
+        <i class="fa fa-plus"></i> Create Resume
+      </a>
+
+      <a href="{% url 'upload_resume' %}" class="btn btn-secondary">
+        ⬆ Upload Resume
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= CREATED RESUMES ================= -->
+  {% if resume_type != "uploaded" %}
+
+    {% if latest_resumes %}
+    <div class="list-group">
+
+      {% for resume in latest_resumes %}
+      <div class="resume-card">
+
+        <div class="resume-top">
+          <!-- LEFT -->
+          <div class="resume-info">
+            <div class="resume-avatar">
+              {{ resume.fullName|slice:":1" }}
+            </div>
+            <div>
+              <div class="resume-name">{{ resume.fullName }}</div>
+              <div class="resume-title">{{ resume.title|default:"—" }}</div>
+
+              <div class="info-row">
+                <span class="small-muted">Email: {{ resume.email }}</span>
+                {% if resume.linkedin %}
+                <span class="small-muted">
+                  • <a href="{{ resume.linkedin }}" target="_blank">LinkedIn</a>
+                </span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT -->
+          <div class="resume-right">
+            {% if resume.tx_hash_safe %}
+              <div class="tx-badge">TX: {{ resume.tx_hash_safe|slice:":10" }}…</div>
+            {% else %}
+              <div class="small-muted">Not anchored</div>
+            {% endif %}
+
+            <div class="resume-actions">
+              <a href="{% url 'view_resume' resume.id %}" class="btn btn-primary">View</a>
+              <a href="{% url 'edit_resume' resume.id %}" class="btn btn-warning">Edit</a>
+              <a href="{% url 'verify_resume' resume.id %}" class="btn btn-success">Verify</a>
+              <a href="{% url 'download_resume' resume.id %}" class="btn btn-secondary">Download</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- VERSION HISTORY -->
+        {% for gid, versions in resume_groups.items %}
+          {% if gid == resume.group_id|stringformat:"s" and versions|length > 1 %}
+          <div class="version-row">
+            <div>
+              <span class="small-muted">Version history:</span>
+              {% for v in versions %}
+                <a href="{% url 'view_resume' v.id %}" class="btn-outline-secondary">
+                  v{{ v.version }} {% if v.is_latest %}(latest){% endif %}
+                </a>
+              {% endfor %}
+            </div>
+            <div class="small-muted">
+              Updated: {{ resume.updated_at|date:"M d, Y H:i" }}
+            </div>
+          </div>
+          {% endif %}
+        {% endfor %}
+
+      </div>
+      {% endfor %}
+
+    </div>
+    {% else %}
+      <div class="card-empty">
+        <h4>No resumes yet</h4>
+      </div>
+    {% endif %}
+
+  {% endif %}
+
+  <!-- ================= UPLOADED RESUMES ================= -->
+  {% if resume_type == "uploaded" %}
+
+    {% if uploaded_resumes %}
+    <div class="list-group">
+
+      {% for resume in uploaded_resumes %}
+      <div class="resume-card">
+
+        <div class="resume-top">
+          <div class="resume-info">
+            <div class="resume-avatar">📄</div>
+            <div>
+              <div class="resume-name">{{ resume.original_filename }}</div>
+              <div class="resume-title">
+                Uploaded on {{ resume.uploaded_at|date:"M d, Y H:i" }}
+              </div>
+              <div class="info-row">
+                <span class="small-muted">
+                  File size: {{ resume.file_size|filesizeformat }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="resume-right">
+            {% if resume.tx_hash %}
+              <div class="tx-badge">TX: {{ resume.tx_hash|slice:":10" }}…</div>
+            {% else %}
+              <div class="small-muted">Not anchored</div>
+            {% endif %}
+           
+            <div class="resume-actions">
+               <!-- ✅ View Resume -->
+   <a href="{{ resume.file.url }}"
+     class="btn btn-primary"
+     target="_blank">
+    <i class="fa fa-eye"></i> View
+  </a>
+            <a href="{% url 'verify_uploaded_resume' resume.id %}"
+              class="btn btn-success">
+              <i class="fa fa-shield"></i> Verify
+            </a>
+
+              <a href="{{ resume.file.url }}" class="btn btn-secondary" download>
+                Download
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      {% endfor %}
+
+    </div>
+    {% else %}
+      <div class="card-empty">
+        <h4>No uploaded resumes</h4>
+      </div>
+    {% endif %}
+
+  {% endif %}
+
+</div>
+{% endblock %}

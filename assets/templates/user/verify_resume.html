@@ -1,0 +1,75 @@
+{% extends 'base_user.html' %}
+{% block content %}
+
+<style>
+/* (keeping your original styles) */
+    body { font-family: 'Inter', sans-serif; background: #f4f6f8; color: #333; }
+    .verify-container { max-width: 800px; margin: 40px auto; padding: 30px 40px; background: #fff; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+    .verify-header { border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; margin-bottom: 20px; }
+    .verify-header h3 { margin: 0; font-size: 24px; font-weight: 700; color: #222; }
+    .resume-info p { font-size: 15px; margin: 5px 0; }
+    .tx-card { background: #f9f9f9; border-left: 5px solid #f7de04ff; padding: 15px 20px; margin-top: 20px; border-radius: 8px; }
+    .tx-card h4 { margin-top: 0; font-size: 18px; color: #333; }
+    .tx-card p { font-size: 14px; margin: 4px 0; color: #555; }
+    .text-danger { color: #d9534f; font-weight: 600; }
+    a.btn { text-decoration: none; }
+    @media (max-width: 600px) { .verify-container { padding: 20px; } }
+</style>
+
+<div class="verify-container">
+    <div class="verify-header">
+        <h3>Blockchain Verification</h3>
+    </div>
+
+    <div class="resume-info">
+        <p><strong>Resume:</strong> {{ resume.fullName }}</p>
+        <p><strong>Resume ID:</strong> {{ resume.id }}</p>
+
+        {# Prefer tx_hash_safe (normalized by the view). If not present, show resume.onchain_hash or a helpful message #}
+        {% if resume.tx_hash_safe %}
+            <p><strong>TX Hash:</strong> <code>{{ resume.tx_hash_safe }}</code></p>
+        {% elif resume.tx_hash %}
+            <p><strong>TX Hash (legacy field):</strong> <code>{{ resume.tx_hash }}</code></p>
+        {% elif resume.onchain_hash %}
+            <p><strong>On-chain hash:</strong> <code>{{ resume.onchain_hash }}</code></p>
+        {% else %}
+            <p class="text-danger"><strong>TX Hash:</strong> Not anchored to chain</p>
+        {% endif %}
+
+        {# Also show local vs onchain hashes and verification if available #}
+        {% if local_check %}
+            <p><strong>Local hash:</strong> <code>{{ local_check.recomputed_resume_hash }}</code></p>
+            <p><strong>Stored DB hash:</strong> <code>{{ local_check.stored_resume_hash }}</code></p>
+            <p><strong>verification:</strong>
+                {% if local_check.resume_match %}
+                    <span class="text-success">OK — DB internal match</span>
+                {% else %}
+                    <span class="text-danger">Mismatch detected (fields changed)</span>
+                {% endif %}
+            </p>
+        {% endif %}
+    </div>
+
+    {% if tx_details %}
+        <div class="tx-card">
+            <h4>Transaction Details (Live)</h4>
+            <p><strong>From:</strong> {{ tx_details.from_address|default:"—" }}</p>
+            <p><strong>To:</strong> {{ tx_details.to_address|default:"—" }}</p>
+            <p><strong>Gas:</strong> {{ tx_details.gas|default:"—" }}</p>
+            <p><strong>Nonce:</strong> {{ tx_details.nonce|default:"—" }}</p>
+            <p><strong>Block:</strong> {{ tx_details.block|default:"—" }}</p>
+        </div>
+    {% else %}
+        {% if resume.tx_hash_safe %}
+            <div class="tx-card">
+                <h4>Transaction Info</h4>
+                <p>Transaction anchor found (tx hash shown above) but RPC node couldn't return live details.</p>
+                <p class="small">Possible reasons: RPC not reachable, tx pending, or tx was mined on a different network.</p>
+            </div>
+        {% else %}
+            <p class="text-danger">No blockchain data available. The resume hasn't been anchored yet or RPC is offline.</p>
+        {% endif %}
+    {% endif %}
+</div>
+
+{% endblock %}

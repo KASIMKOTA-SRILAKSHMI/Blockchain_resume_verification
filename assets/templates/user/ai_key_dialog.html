@@ -1,0 +1,21 @@
+<dialog id="aiKeyDialog" class="verify-dialog">
+  <form id="aiKeyForm">
+    {% csrf_token %}
+
+    <h4>🔑 Gemini AI API Key</h4>
+
+    <p class="text-muted" style="font-size:13px">
+      Used to enable AI-powered resume analysis and insights.
+    </p>
+
+    <input type="password"
+           id="ai_key_input"
+           class="form-control"
+           required>
+
+    <div class="text-end mt-3">
+      <button type="button" class="btn btn-light" onclick="closeKeyDialog()">Cancel</button>
+      <button type="submit" class="btn btn-warning">Update</button>
+    </div>
+  </form>
+</dialog>

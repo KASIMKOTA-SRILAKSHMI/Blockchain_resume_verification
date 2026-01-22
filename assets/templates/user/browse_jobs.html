@@ -1,0 +1,373 @@
+{% extends "base_user.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+:root {
+  --theme-yellow: #f4c430;
+  --theme-dark: #1a1a1a;
+  --theme-text: #0f172a;
+}
+
+/* Page layout */
+.container-fluid { padding: 24px; max-width: 1100px; margin: 0 auto; }
+
+/* Search Bar */
+.search-box {
+  display:flex; gap:10px; max-width:850px; margin:0 auto 24px auto;
+}
+.search-input {
+  flex:1; padding:12px 15px; border-radius:999px; background:#fafafa; border:1px solid #ddd; font-size:15px;
+}
+.search-input:focus { outline:none; border-color:var(--theme-yellow); box-shadow:0 0 0 4px rgba(244,196,48,0.12); }
+.search-btn { background:var(--theme-yellow); color:#000; border:none; padding:12px 22px; font-weight:700; border-radius:999px; }
+
+/* Job cards */
+.job-card { border-radius:16px; transition:all .15s ease; max-width:850px; margin:0 auto 18px auto; overflow:hidden; border:1px solid rgba(0,0,0,0.04); background:#fff; }
+.job-topbar { height:8px; background:var(--theme-yellow); }
+.card-body { padding:18px; }
+.job-badge { font-size:.78rem; background:#fff5d6; color:#b58500; border-radius:999px; padding:.26rem .7rem; font-weight:600; }
+.card-company { color:#444; font-weight:500; font-size:.95rem; }
+.card-location { color:#666; font-size:.9rem; }
+
+/* Buttons layout */
+.job-actions { display:flex; gap:10px; align-items:center; justify-content:flex-start; margin-top:14px; }
+.apply-btn { background:var(--theme-yellow); color:#000; padding:.5rem 1.2rem; border-radius:999px; font-weight:700; border:none; }
+.view-btn { border:1px solid rgba(0,0,0,0.06); background:transparent; padding:.45rem 1rem; border-radius:999px; }
+
+/* Modal custom */
+.ai-match-score { font-size:28px; font-weight:800; margin:6px 0; }
+.ai-match-badge { display:inline-block; padding:8px 14px; border-radius:12px; color:#fff; font-weight:800; }
+
+/* Result lists */
+.match-list { margin:0; padding-left:18px; }
+.matched { color:#0e7a3f; }
+.missing { color:#c53030; }
+
+/* Small helpers */
+.small-muted { color:#6b7280; font-size:0.9rem; }
+.center { text-align:center; }
+@media (max-width:768px){
+  .container-fluid { padding:12px; }
+  .job-card { margin:0 6px 18px 6px; }
+}
+</style>
+
+<div class="container-fluid">
+
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h2 style="margin:0;">Available Jobs</h2>
+      <div class="small-muted">Showing {{ jobs|length }} opportunities</div>
+    </div>
+    <form method="GET" class="d-flex" style="gap:8px;">
+      <input type="text" name="q" class="search-input" value="{{ request.GET.q }}" placeholder="Search by title, company, location, skills...">
+      <button class="search-btn" type="submit"><i class="fa fa-search me-1"></i> Search</button>
+    </form>
+  </div>
+
+  <!-- JOB LIST -->
+  {% for job in jobs %}
+    <div class="job-card">
+      <div class="job-topbar"></div>
+
+      <div class="card-body">
+        <h3 style="margin:0 0 8px 0; font-weight:700; color:var(--theme-text);">{{ job.title }}</h3>
+
+        <div style="display:flex; gap:12px; align-items:center; margin-bottom:8px;">
+          <span class="job-badge">{{ job.employment_type }}</span>
+          <div class="card-company"><i class="fa fa-building me-1 text-muted"></i> {{ job.employer.company_name }}</div>
+          <div class="card-location"><i class="fa fa-map-marker-alt me-1 text-muted"></i> {{ job.location }}</div>
+        </div>
+
+        <p class="small-muted" style="margin:0 0 10px 0;"><strong>Description:</strong> {{ job.description|truncatewords:30 }}</p>
+        <p class="small-muted" style="margin:0 0 8px 0;"><strong>Skills:</strong> {{ job.skills_required|default:"—"|truncatewords:15 }}</p>
+
+        <div class="job-actions">
+          <a href="{% url 'job_detail' job.id %}" class="view-btn">View Details</a>
+
+          <!-- AI Match button -->
+          <button type="button" class="btn btn-sm btn-warning" onclick="openMatchModal('{{ job.id }}', '{{ job.title|escapejs }}')">
+            <i class="fa fa-magic me-1"></i> AI Match
+          </button>
+
+          <a href="{% url 'apply_job' job.id %}" class="apply-btn">Apply Now</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="card shadow-sm p-4 text-center">
+      <div class="text-muted">No jobs found.</div>
+    </div>
+  {% endfor %}
+
+</div>
+
+<!-- AI MATCH MODAL -->
+<div class="modal fade" id="aiMatchModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">AI Job Match <small id="modalJobTitle" class="small-muted"></small></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- SELECT RESUME -->
+        <div id="resume-select-section">
+          <p class="small-muted">Select one of your resumes to evaluate against this job.</p>
+
+          <div id="resume-list" style="min-height:60px;">
+            <div class="center small-muted">Loading your resumes…</div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:8px;">
+            <button id="runMatchBtn" type="button" class="btn btn-primary" onclick="runMatchForSelectedResume()">Run Match</button>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </div>
+
+        <!-- MATCH RESULTS -->
+        <div id="match-result-section" style="display:none;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <div>
+              <div class="small-muted">Match Score</div>
+              <div id="matchScoreWrap">
+                <span id="matchScoreBadge" class="ai-match-badge" style="background:#6b7280">—</span>
+                <div id="matchScorePercent" style="display:inline-block;margin-left:8px;font-weight:800;font-size:20px;"></div>
+              </div>
+            </div>
+
+            <div style="text-align:right;">
+              <div class="small-muted">Selected Resume</div>
+              <div id="selectedResumeLabel" style="font-weight:700;"></div>
+            </div>
+          </div>
+
+          <hr>
+
+          {% comment %} <div style="display:flex; gap:18px; flex-wrap:wrap;">
+            <div style="flex:1; min-width:200px;">
+              <div class="small-muted">Matched skills</div>
+              <ul id="matchedSkills" class="match-list matched"></ul>
+            </div>
+
+            <div style="flex:1; min-width:200px;">
+              <div class="small-muted">Missing / Recommended skills</div>
+              <ul id="missingSkills" class="match-list missing"></ul>
+            </div>
+          </div> {% endcomment %}
+
+          <div style="margin-top:12px;">
+            <div class="small-muted">AI explanation</div>
+            <div id="aiExplain" style="background:#fafafa;padding:12px;border-radius:8px;white-space:pre-wrap;"></div>
+          </div>
+
+          <div style="margin-top:18px; display:flex; gap:8px; justify-content:flex-end;">
+            <button type="button" class="btn btn-outline-secondary" onclick="downloadMatchCsv()">Download CSV</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ======== Config ======== */
+const resumesUrl = "{% url 'my_resumes_json' %}"; // endpoint to list user's resumes (JSON)
+const matchUrlPrefix = "/ai/job-match/";         // final POST: /ai/job-match/<resume_id>/<job_id>/
+
+let _selectedJobId = null;
+let _selectedJobTitle = '';
+let _selectedResumeId = null;
+let _selectedResumeLabel = '';
+
+/* Open modal & fetch resumes */
+function openMatchModal(jobId, jobTitle){
+  _selectedJobId = jobId;
+  _selectedJobTitle = jobTitle || '';
+  document.getElementById('modalJobTitle').textContent = _selectedJobTitle ? (' — ' + _selectedJobTitle) : '';
+  // reset UI
+  document.getElementById('resume-select-section').style.display = 'block';
+  document.getElementById('match-result-section').style.display = 'none';
+  document.getElementById('resume-list').innerHTML = '<div class="center small-muted">Loading your resumes…</div>';
+  _selectedResumeId = null;
+  _selectedResumeLabel = '';
+
+  fetch(resumesUrl, { credentials: 'same-origin' })
+    .then(r => r.json())
+    .then(payload => {
+      const list = payload.resumes || [];
+      if(!list.length){
+        document.getElementById('resume-list').innerHTML = '<div class="small-muted">No resumes found. Upload at <a href="{% url "my_resume" %}">My Resumes</a></div>';
+        return;
+      }
+      let html = '';
+ list.forEach((r, idx) => {
+
+  const isUploaded = r.type === "uploaded";
+
+  // ✅ Title
+  const title = r.title || (isUploaded ? "Uploaded Resume" : "Untitled Resume");
+
+  // ✅ Meta info
+  const meta = isUploaded
+    ? `Uploaded Resume${r.anchored ? " • Anchored" : " • Not Anchored"}`
+    : `${r.fullName || "User"}${r.version ? " • v" + r.version : ""}`;
+
+  const rid = r.id;
+
+  html += `
+    <div class="form-check" style="padding:10px 0; border-bottom:1px solid rgba(0,0,0,0.04);">
+      <input class="form-check-input" type="radio" name="resume_pick"
+             id="resume_${idx}" value="${rid}"
+             onchange="selectResume('${rid}', ${idx})">
+
+      <label class="form-check-label" for="resume_${idx}"
+             style="margin-left:10px; font-weight:700;">
+        ${title}
+        ${isUploaded
+          ? `<span style="font-size:11px;margin-left:6px;padding:2px 6px;border-radius:6px;background:#eef2ff;color:#3730a3;">
+              UPLOADED
+            </span>`
+          : ""}
+      </label>
+
+      <div class="small-muted" style="margin-left:34px; margin-top:4px;">
+        ${meta}
+      </div>
+
+      ${!isUploaded && r.email ? `
+        <div class="small-muted" style="margin-left:34px;">
+          ${r.email}
+        </div>` : ""}
+    </div>
+  `;
+});
+
+      html += '<div class="small-muted" style="margin-top:8px;">Tip: pick the resume version you want to apply with.</div>';
+      document.getElementById('resume-list').innerHTML = html;
+    })
+    .catch(err => {
+      console.error('Failed loading resumes', err);
+      document.getElementById('resume-list').innerHTML = '<div class="small-muted">Failed to load resumes. Try reloading the page.</div>';
+    });
+
+  const modalEl = document.getElementById('aiMatchModal');
+  const modal = new bootstrap.Modal(modalEl);
+  modal.show();
+}
+
+/* Save selected resume id */
+function selectResume(resumeId, idx){
+  _selectedResumeId = resumeId;
+
+  const input = document.getElementById(`resume_${idx}`);
+  const card = input?.closest('.form-check');
+
+  const title = card?.querySelector('label')?.textContent?.trim() || 'Resume';
+  const meta = card?.querySelectorAll('.small-muted')?.[0]?.textContent?.trim() || '';
+
+  _selectedResumeLabel = title + (meta ? ` (${meta})` : '');
+}
+
+
+/* Run match: POST to server; server should call Gemini/AI and return JSON */
+function runMatchForSelectedResume(){
+  if(!_selectedResumeId){
+    alert('Please select a resume first.');
+    return;
+  }
+  const runBtn = document.getElementById('runMatchBtn');
+  runBtn.disabled = true;
+  runBtn.textContent = 'Running…';
+
+  const url = matchUrlPrefix + encodeURIComponent(_selectedResumeId) + '/' + encodeURIComponent(_selectedJobId) + '/';
+
+  fetch(url, {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRFToken': getCookie('csrftoken')
+    },
+    body: JSON.stringify({ /* optional payload */ })
+  })
+  .then(r => r.json())
+  .then(payload => {
+    runBtn.disabled = false;
+    runBtn.textContent = 'Run Match';
+    if(!payload || payload.ok !== true){
+      const message = (payload && payload.error) ? payload.error : 'AI match failed';
+      alert(message);
+      return;
+    }
+
+    // Populate results
+    document.getElementById('resume-select-section').style.display = 'none';
+    document.getElementById('match-result-section').style.display = 'block';
+    document.getElementById('selectedResumeLabel').textContent = _selectedResumeLabel || _selectedResumeId;
+
+    const score = payload.score || 0;
+    const badge = document.getElementById('matchScoreBadge');
+    const percent = document.getElementById('matchScorePercent');
+
+    percent.textContent = score + '%';
+    // color map
+    if(score >= 80){
+      badge.style.background = '#0e7a3f'; badge.textContent = 'Great';
+    } else if(score >= 55){
+      badge.style.background = '#f59e0b'; badge.textContent = 'Fair';
+    } else {
+      badge.style.background = '#c53030'; badge.textContent = 'Low';
+    }
+
+    // matched skills
+    
+    const explain = (payload.result && payload.result.explain) || (payload.explain || '');
+
+   
+    document.getElementById('aiExplain').textContent = explain || 'No explanation provided.';
+    // store last result for download
+    window._lastMatchResult = payload;
+  })
+  .catch(err => {
+    runBtn.disabled = false;
+    runBtn.textContent = 'Run Match';
+    console.error('AI match error', err);
+    alert('AI match call failed (see console).');
+  });
+}
+
+/* Small helper to download match as CSV */
+function downloadMatchCsv(){
+  const payload = window._lastMatchResult;
+  if(!payload){ alert('No match result to download'); return; }
+ 
+  let csv = 'Section,Value\n';
+  csv += `Score,${payload.score || ''}\n`;
+  csv += `Resume,${_selectedResumeLabel || _selectedResumeId}\n`;
+ 
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `jobmatch_${_selectedJobId}_${_selectedResumeId}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+/* CSRF cookie helper */
+function getCookie(name) {
+  const v = document.cookie.split('; ').find(row => row.startsWith(name+'='));
+  return v ? decodeURIComponent(v.split('=')[1]) : null;
+}
+
+/* small escape helper */
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+</script>
+
+{% endblock %}

@@ -1,0 +1,448 @@
+{% extends "base_user.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  :root {
+    --accent: #f4c430;
+    --accent-dark: #e9b720;
+    --muted: #6b7280;
+    --text: #111827;
+    --card-radius: 16px;
+    --card-shadow: 0 8px 26px rgba(15,23,42,0.06);
+    --card-shadow-hover: 0 16px 40px rgba(15,23,42,0.10);
+  }
+
+  .dash-container{ max-width:1100px; margin:0 auto; }
+
+  /* header */
+  .dash-hero{
+    margin: 26px 0 30px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .dash-hero h3{
+    margin:0;
+    font-weight:700;
+    color:var(--text);
+  }
+  .dash-hero .small{
+    color:var(--muted);
+  }
+
+  /* LEFT ACCENT CARD (Stats Cards) */
+ .ds-card-accent{
+    position: relative;
+    background: #ffffff;
+    border-radius: var(--card-radius);
+    border: 1px solid #f3f4f6;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: all .22s ease;
+}
+
+/* Yellow line on left */
+.ds-card-accent::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+    border-radius: 0 8px 8px 0;
+}
+
+.ds-card-accent:hover{
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+/* Padding to avoid touching left bar */
+.ds-card-body{
+    position: relative;
+    padding: 22px 22px 18px 32px;
+}
+
+  /* profile completeness mini-card */
+  .profile-card{
+    min-width:260px;
+  }
+
+  .progress{
+    height:10px;
+    border-radius:50px;
+    background:#e5e7eb;
+    overflow:hidden;
+  }
+  .progress-bar{
+    background:linear-gradient(90deg,var(--accent),var(--accent-dark));
+  }
+
+  /* stats cards row */
+  .stat-value{
+    font-size:24px;
+    font-weight:700;
+    color:var(--text);
+  }
+  .stat-label{
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  /* ICON BUBBLE */
+.stat-icon {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: rgba(244,196,48,0.12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin: 0 auto 8px auto;
+    transition: .25s;
+    box-shadow: inset 0 1px 3px rgba(255,255,255,0.6),
+                0 3px 8px rgba(244,196,48,0.12);
+}
+.ds-card-accent:hover .stat-icon {
+    transform: translateY(-2px);
+}
+.stat-icon i {
+    font-size: 22px;
+    color: #b88a00;
+}
+
+/* TOP ACCENT CARD (Recent Applications) */
+.ds-card-accent-top{
+    position: relative;
+    background: #ffffff;
+    border-radius: var(--card-radius);
+    border: 1px solid #f3f4f6;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: all .22s ease;
+}
+
+/* yellow bar on top */
+.ds-card-accent-top::before{
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 24px;
+    right: 24px;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+}
+
+.ds-card-accent-top:hover{
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.ds-card-accent-top .ds-card-body{
+    padding: 32px 22px 22px 22px;
+}
+
+/* APPLICATION LIST */
+  .app-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:10px 12px;
+    border-radius:12px;
+    transition:all .18s ease;
+  }
+  .app-row:hover{
+    background:rgba(244,196,48,0.08);
+    transform:translateX(6px);
+  }
+  .app-job-title{
+    font-weight:700;
+    color:#1a1a1a;
+  }
+  .app-sub{
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  .status-badge{
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:600;
+    background:#fff4dd;
+    color:#b06d00;
+    border:1px solid rgba(176,109,0,0.3);
+  }
+
+  .resume-name{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:6px;
+  }
+
+  @media(max-width:768px){
+    .profile-card{ width:100%; }
+  }
+  .verify-dialog {
+    border: none;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+.verify-dialog::backdrop {
+    background: rgba(0,0,0,0.45);
+}
+
+</style>
+
+<div class="container py-3 dash-container">
+
+  <!-- HEADER -->
+  <div class="dash-hero mt-2">
+    <div>
+      <h3>Welcome back, {{ user.user_name|default:user.user_email }} 👋</h3>
+      <div class="small">
+        Last Login:
+        {% if user.Last_Login_Date %}
+          {{ user.Last_Login_Date|date:"d M Y" }} {{ user.Last_Login_Time|time:"h:i A" }}
+        {% else %}
+          First login
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS CARDS -->
+<div class="row g-3 mb-4">
+
+  <!-- Total Jobs -->
+  <div class="col-6 col-md-3">
+    <div class="ds-card-accent h-100 text-center">
+      <div class="ds-card-body">
+        <div class="stat-icon">
+          <i class="fa-solid fa-briefcase"></i>
+        </div>
+        <div class="stat-label">Total Open Jobs</div>
+        <div class="stat-value mt-2">{{ total_jobs }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Applications -->
+  <div class="col-6 col-md-3">
+    <div class="ds-card-accent h-100 text-center">
+      <div class="ds-card-body">
+        <div class="stat-icon">
+          <i class="fa-solid fa-paper-plane"></i>
+        </div>
+        <div class="stat-label">Applications</div>
+        <div class="stat-value mt-2">{{ applied_count }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resumes -->
+  <div class="col-6 col-md-3">
+    <div class="ds-card-accent h-100 text-center">
+      <div class="ds-card-body">
+        <div class="stat-icon">
+          <i class="fa-solid fa-file-lines"></i>
+        </div>
+        <div class="stat-label">Resumes</div>
+        <div class="stat-value mt-2">{{ resumes_count }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Jobs -->
+  <div class="col-6 col-md-3">
+  <div class="ds-card-accent h-100 text-center">
+    <div class="ds-card-body">
+      <div class="stat-icon">
+        <i class="fa-solid fa-star"></i>
+      </div>
+      <div class="stat-label">Shortlisted</div>
+      <div class="stat-value mt-2">{{ shortlisted_count }}</div>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="card mt-4 mb-3">
+  <div class="card-header">
+    🔔 Notifications
+  </div>
+
+  <ul class="list-group list-group-flush">
+    {% for n in notifications %}
+      <li class="list-group-item {% if not n.is_read %}fw-bold{% endif %}">
+        <div>{{ n.title }}</div>
+        <small class="text-muted">{{ n.message }}</small>
+
+        {% if n.link %}
+          <div class="mt-1">
+           <a href="{% url 'my_applications' %}">View</a>
+
+          </div>
+        {% endif %}
+      </li>
+    {% empty %}
+      <li class="list-group-item text-muted">
+        No notifications yet.
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+
+  <!-- RECENT APPLICATIONS -->
+  <div class="ds-card-accent-top apps-card mb-4">
+
+    <div class="ds-card-body">
+      <h5 class="mb-3 fw-bold">Recent Applications</h5>
+
+      {% if recent_apps %}
+        <div class="d-flex flex-column gap-2">
+          {% for app in recent_apps %}
+          <div class="app-row">
+            <div>
+              <div class="app-job-title">{{ app.job.title }}</div>
+              <div class="app-sub">
+                {{ app.job.employer.company_name }} — {{ app.applied_at|date:"d M Y" }}
+              </div>
+            </div>
+            <div class="text-end">
+              <span class="status-badge text-capitalize">{{ app.status }}</span>
+              <div class="resume-name">
+                {{ app.resume.name|default:"No file" }}
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-muted">You haven't applied to any jobs yet.</div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+<dialog id="aiKeyDialog" class="verify-dialog">
+  <form method="post" id="aiKeyForm">
+    {% csrf_token %}
+
+    <h4>🔑 Enter Gemini AI API Key</h4>
+
+    <p style="font-size:13px; color:#555; margin-top:8px;">
+      Please enter your Gemini AI API key to access AI-powered features.
+    </p>
+
+    <input type="password"
+           name="api_key"
+           id="ai_key_input"
+           class="form-control"
+           placeholder="Paste your Gemini AI API key"
+           required>
+
+    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+      <button type="button"
+              class="view-btn"
+              style="background:#eee;color:#111;"
+              onclick="closeKeyDialog()">
+        Cancel
+      </button>
+
+      <button type="submit" class="view-btn">
+        Save & Continue
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    fetch("/ai/has-key/")
+        .then(res => res.json())
+        .then(data => {
+            if (!data.has_key) {
+                document.getElementById("aiKeyDialog").showModal();
+            }
+        })
+        .catch(err => console.error("Key check failed", err));
+});
+
+function closeKeyDialog() {
+    document.getElementById("aiKeyDialog").close();
+}
+</script>
+<script>
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+        const cookies = document.cookie.split(";");
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + "=")) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+
+<script>
+document.getElementById("aiKeyForm").addEventListener("submit", function (e) {
+    e.preventDefault(); // stop normal reload
+
+    const key = document.getElementById("ai_key_input").value;
+
+    fetch("/ai/save-key/", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": getCookie("csrftoken"),
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ api_key: key })
+    })
+    .then(res => res.json())
+    .then(data => {
+       if (data.success) {
+    const dialog = document.getElementById("aiKeyDialog");
+    dialog.close();
+
+    // temporary success message
+    const msg = document.createElement("div");
+    msg.textContent = "✅ AI key saved successfully";
+    msg.style.position = "fixed";
+    msg.style.top = "20px";
+    msg.style.right = "20px";
+    msg.style.padding = "12px 16px";
+    msg.style.background = "#16a34a";
+    msg.style.color = "#fff";
+    msg.style.borderRadius = "8px";
+    msg.style.zIndex = "9999";
+    document.body.appendChild(msg);
+
+    setTimeout(() => {
+        location.reload();
+    }, 1200);
+}
+ else {
+            alert(data.error || "Failed to save key");
+        }
+    });
+});
+</script>
+
+
+{% endblock %}

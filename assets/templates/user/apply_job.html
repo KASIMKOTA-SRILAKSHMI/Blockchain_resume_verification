@@ -1,0 +1,175 @@
+{% extends "base_user.html" %}
+{% block content %}
+
+<h2 class="mb-4">Apply for: {{ job.title }}</h2>
+
+<div class="card shadow-sm border-0 rounded-4 p-4">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- ================= USER INFO ================= -->
+    <div class="mb-3">
+      <label class="form-label">Full Name</label>
+      <input type="text" class="form-control" value="{{ user.user_name }}" readonly>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" value="{{ user.user_email }}" readonly>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Phone</label>
+      <input type="tel" class="form-control" value="{{ user.user_contact }}" readonly>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Age</label>
+      <input type="number" class="form-control" value="{{ user.user_age }}" readonly>
+    </div>
+
+    <!-- ================= RESUME OPTIONS ================= -->
+    <h5 class="mt-4 mb-2">Choose Resume</h5>
+
+    <!-- ---------- OPTION 1: CREATED RESUME ---------- -->
+    <div class="form-check mt-2">
+      <input class="form-check-input" type="radio"
+             name="resume_option" id="resume_existing"
+             value="existing" checked>
+      <label class="form-check-label fw-semibold" for="resume_existing">
+        Use one of my created resumes
+      </label>
+    </div>
+
+    {% if created_resumes %}
+    <div class="mt-3 border rounded p-3 bg-light" id="created_resumes_block">
+      {% for r in created_resumes %}
+        <label class="d-flex justify-content-between align-items-start mb-2">
+          <div>
+            <input type="radio"
+                   name="selected_resume_id"
+                   value="{{ r.id }}"
+                   {% if forloop.first %}checked{% endif %}>
+            <strong>{{ r.fullName }}</strong> — {{ r.title }}
+            <br>
+            <small class="text-muted">
+              Updated: {{ r.updated_at|date:"Y-m-d H:i" }}
+            </small>
+          </div>
+
+          {% if r.resume_hash %}
+          <span class="text-monospace text-muted" style="font-size:0.8rem;">
+            Hash: {{ r.resume_hash|slice:":10" }}…
+          </span>
+          {% endif %}
+        </label>
+      {% endfor %}
+    </div>
+    {% else %}
+      <p class="text-muted mt-2">No created resumes found.</p>
+    {% endif %}
+
+    <!-- ---------- OPTION 2: UPLOADED (BLOCKCHAIN) RESUME ---------- -->
+    <div class="form-check mt-4">
+      <input class="form-check-input" type="radio"
+             name="resume_option" id="resume_uploaded"
+             value="uploaded">
+      <label class="form-check-label fw-semibold" for="resume_uploaded">
+        Use one of my uploaded (blockchain-verified) resumes
+      </label>
+    </div>
+
+    {% if uploaded_resumes %}
+    <div class="mt-3 border rounded p-3 bg-light" id="uploaded_resumes_block">
+      {% for ur in uploaded_resumes %}
+        <label class="d-flex justify-content-between align-items-start mb-2">
+          <div>
+            <input type="radio"
+                   name="uploaded_resume_id"
+                   value="{{ ur.id }}"
+                   {% if forloop.first %}checked{% endif %}>
+            <strong>{{ ur.original_filename }}</strong>
+            <br>
+            <small class="text-muted">
+              Uploaded: {{ ur.uploaded_at|date:"Y-m-d H:i" }}
+            </small>
+          </div>
+
+          {% if ur.tx_hash %}
+          <span class="text-monospace text-muted" style="font-size:0.8rem;">
+            TX: {{ ur.tx_hash|slice:":10" }}…
+          </span>
+          {% endif %}
+        </label>
+      {% endfor %}
+    </div>
+    {% else %}
+      <p class="text-muted mt-2">No uploaded resumes available.</p>
+    {% endif %}
+
+    <!-- ---------- OPTION 3: UPLOAD NEW FILE ---------- -->
+    <div class="form-check mt-4">
+      <input class="form-check-input" type="radio"
+             name="resume_option" id="resume_upload"
+             value="upload">
+      <label class="form-check-label fw-semibold" for="resume_upload">
+        Upload a new resume file
+      </label>
+    </div>
+
+    <div class="mt-2" id="upload_block">
+      <input type="file" class="form-control"
+             name="resume"
+             accept=".pdf,.doc,.docx">
+      <small class="text-muted">
+        PDF / DOC / DOCX (max 5MB)
+      </small>
+    </div>
+
+    <!-- ================= SUBMIT ================= -->
+    <button type="submit" class="btn btn-primary rounded-pill px-4 mt-4">
+      Submit Application
+    </button>
+
+  </form>
+</div>
+
+<!-- ================= JS TOGGLE LOGIC ================= -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const optExisting = document.getElementById("resume_existing");
+  const optUploaded = document.getElementById("resume_uploaded");
+  const optUpload   = document.getElementById("resume_upload");
+
+  const createdBlock  = document.getElementById("created_resumes_block");
+  const uploadedBlock = document.getElementById("uploaded_resumes_block");
+  const uploadBlock   = document.getElementById("upload_block");
+
+  function updateUI() {
+    if (optExisting.checked) {
+      createdBlock?.classList.remove("d-none");
+      uploadedBlock?.classList.add("d-none");
+      uploadBlock?.classList.add("d-none");
+    }
+    else if (optUploaded.checked) {
+      createdBlock?.classList.add("d-none");
+      uploadedBlock?.classList.remove("d-none");
+      uploadBlock?.classList.add("d-none");
+    }
+    else if (optUpload.checked) {
+      createdBlock?.classList.add("d-none");
+      uploadedBlock?.classList.add("d-none");
+      uploadBlock?.classList.remove("d-none");
+    }
+  }
+
+  optExisting.addEventListener("change", updateUI);
+  optUploaded.addEventListener("change", updateUI);
+  optUpload.addEventListener("change", updateUI);
+
+  updateUI(); // initial
+});
+</script>
+
+{% endblock %}

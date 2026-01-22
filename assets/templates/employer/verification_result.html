@@ -1,0 +1,589 @@
+{% extends "employer_base.html" %}
+{% block content %}
+
+<style>
+.container { max-width: 1020px; }
+.card { background:#fff; border-radius:18px; padding:22px; margin:22px 0; box-shadow:0 10px 30px rgba(18,24,38,0.06); }
+.status.good { background:#eaf8ee; color:#0b6b2d; }
+.status.bad { background:#fdebea; color:#8a1f1f; }
+.hash-panel { background:#fbfbfb; border-radius:12px; padding:12px; border-left:8px solid #f4c430; overflow:hidden; }
+.snapshot-pre { font-family: ui-monospace, Menlo, Monaco, monospace; font-size:13px; background:#fff; padding:8px; border-radius:8px; white-space:pre-wrap; }
+.explorer-link { display:inline-block; margin-top:8px; color:#fff; background:#111827; padding:8px 12px; border-radius:10px; text-decoration:none; }
+.meta-label { color:#666; font-weight:600; margin-bottom:6px; }
+.meta-value { color:#222; font-weight:500; }
+.title { font-weight:700; margin-bottom:8px; }
+.small-muted { color:#666; font-size:13px; }
+.ai-trust-card {
+  border-radius: 18px;
+  padding: 22px 24px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  border-left: 6px solid #f4c430;
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+/* Force inline behavior */
+.ai-recommendation-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* IMPORTANT: prevent inherited block behavior */
+.ai-recommendation-inline .ai-rec-label,
+.ai-recommendation-inline .ai-rec-text {
+    display: inline;
+}
+
+
+
+
+.hash-text {
+  font-family: ui-monospace, Menlo, Monaco, monospace;
+  font-size:13px;
+  white-space:nowrap;
+  overflow-x:auto;
+  display:block;
+}
+
+.status {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  gap:10px;
+}
+/* Grid instead of flex (better control) */
+.hash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Mobile friendly */
+@media (max-width: 768px) {
+  .hash-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hash container */
+.hash-box {
+  background: #f9fafb;
+  border-left: 5px solid #f4c430;
+  border-radius: 12px;
+  padding: 12px 14px;
+
+  max-width: 100%;
+  overflow-x: auto;
+
+  
+  font-size: 13px;
+  color: #111827;
+}
+.hash-danger {
+  border-left-color: #dc2626;
+  background: #fef2f2;
+}
+
+/* Prevent wrapping, allow scroll */
+.hash-box code {
+  white-space: nowrap;
+  display: inline-block;
+}
+
+/* Smooth scrollbar */
+.hash-box::-webkit-scrollbar {
+  height: 6px;
+}
+.hash-box::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 6px;
+}
+.ai-explain-box {
+  background: #f9fafb;
+  padding: 18px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #111827;
+}
+
+/* Recommendation highlight */
+.recommendation-line {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: #ecfdf5;
+  border-left: 6px solid #16a34a;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rec-label {
+  font-weight: 800;
+  color: #065f46;
+  white-space: nowrap;
+}
+
+.rec-text {
+  color: #111827;
+  font-weight: 500;
+}
+
+.ai-questions {
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.ai-questions li {
+  background:#f9fafb;
+  border-left:4px solid #f4c430;
+  padding:12px 14px;
+  border-radius:10px;
+  margin-bottom:10px;
+  font-weight:500;
+}
+
+/* ---------- AI Trust Assessment ---------- */
+.ai-card {
+    border-radius:18px;
+    padding:22px;
+    margin-top:24px;
+    box-shadow:0 14px 40px rgba(18,24,38,0.08);
+    border:1px solid #eef0f3;
+}
+
+.ai-title {
+    font-weight:800;
+    color:#0f172a;
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.ai-explain-box {
+    background:#fbfbfc;
+    border-radius:14px;
+    padding:18px;
+    border-left:6px solid #f4c430;
+}
+
+.ai-line {
+    margin-bottom:10px;
+    color:#1f2937;
+    font-size:15px;
+    line-height:1.6;
+}
+
+/* Recommendation highlight */
+/* Inline recommendation row */
+.ai-recommendation-inline {
+    background:#ecfdf3;
+   
+    padding:14px 14px;
+    border-radius:12px;
+    margin-top:16px;
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+}
+
+.ai-rec-label {
+    font-weight:800;
+    color:#065f46;
+    font-size:14px;
+    white-space:nowrap;
+}
+
+.ai-rec-text {
+    font-size:15px;
+    color:#064e3b;
+    font-weight:600;
+    line-height:1.6;
+}
+
+
+.ai-rec-label {
+    font-weight:800;
+    color:#065f46;
+    text-transform:uppercase;
+    font-size:12px;
+    letter-spacing:.05em;
+}
+
+.ai-rec-text {
+    font-size:15px;
+    color:#064e3b;
+    font-weight:600;
+}
+
+.ai-footer {
+    margin-top:14px;
+    font-size:13px;
+    color:#6b7280;
+}
+.ai-heading {
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 14px;
+    margin-bottom: 6px;
+}
+
+</style>
+
+<div class="container mt-4">
+
+<h3><i class="fa fa-shield"></i> Blockchain Verification</h3>
+<div class="small-muted">Snapshot-based resume integrity check</div>
+
+{% if error %}
+  <div class="card">
+    <div class="status bad">{{ error }}</div>
+  </div>
+{% else %}
+
+<!-- STATUS -->
+<div class="card">
+  {% if tampered %}
+    <div class="status bad">
+      <i class="fa fa-exclamation-triangle" style="font-size:38px;"></i>
+      <strong>Tampered</strong>
+      <div class="small-muted">Snapshot or blockchain mismatch detected</div>
+    </div>
+  {% elif verified %}
+    <div class="status good">
+      <i class="fa fa-check-circle" style="font-size:38px;"></i>
+      <strong>Authentic</strong>
+      <div class="small-muted">Snapshot matches blockchain anchor</div>
+    </div>
+  {% else %}
+    <div class="status bad">
+      <i class="fa fa-question-circle" style="font-size:32px;"></i>
+      <strong>Unknown</strong>
+    </div>
+  {% endif %}
+{% if tampered %}
+<div class="mt-4">
+
+    <form method="POST"
+          action="{% url 'generate_verification_questions_for_app' application.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="app_id" value="{{ application.pk }}">
+
+        <button type="submit"
+                style="
+                background:#111;
+                color:#f4c430;
+                padding:10px 20px;
+                border-radius:999px;
+                font-weight:700;
+                border:none;
+                display:inline-flex;
+                align-items:center;
+                gap:10px;
+                box-shadow:0 6px 18px rgba(0,0,0,0.18);
+                ">
+            <i class="fa fa-paper-plane"></i>
+             Request Clarification
+        </button>
+    </form>
+
+    <div class="small-muted mt-2"
+         style="margin-left:6px;">
+        Ask the applicant to clarify discrepancies before proceeding
+
+    </div>
+
+</div>
+{% endif %}
+
+
+</div>
+<div class="card" style="border-left:6px solid #f4c430;">
+  <h4 style="display:flex;align-items:center;gap:10px;">
+    🛡️ Resume Trust Summary
+  </h4>
+
+  <!-- TRUST SCORE -->
+  <div style="display:flex;align-items:center;gap:18px;margin-top:10px;">
+    <div style="font-size:46px;font-weight:800;color:#0f172a;">
+      {{ trust_score.score }}/100
+    </div>
+
+    <span class="badge-status
+      {% if trust_score.level == 'Low Risk' %}status-accepted
+      {% elif trust_score.level == 'Medium Risk' %}status-shortlisted
+      {% else %}status-rejected{% endif %}
+    ">
+      {{ trust_score.level }}
+    </span>
+  </div>
+
+  <!-- QUICK FLAGS -->
+  <ul class="small-muted mt-2" style="margin-left:4px;">
+    {% for flag in trust_flags %}
+      <li>{{ flag }}</li>
+    {% endfor %}
+  </ul>
+
+  <hr style="margin:16px 0;">
+
+  <!-- CHANGE TIMELINE -->
+  <h5 style="margin-bottom:4px;">📜 Resume Changes</h5>
+
+  {% if change_summary.added %}
+    <p class="small-muted mb-1"><strong>Added</strong></p>
+    <ul>
+      {% for k in change_summary.added %}
+        <li>{{ k }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if change_summary.modified %}
+    <p class="small-muted mb-1"><strong>Modified</strong></p>
+    <ul>
+      {% for k in change_summary.modified %}
+        <li>{{ k }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if change_summary.removed %}
+    <p class="text-danger mb-1"><strong>Removed</strong></p>
+    <ul>
+      {% for k in change_summary.removed %}
+        <li>{{ k }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if trust_score.reasons %}
+    <hr style="margin:16px 0;">
+    <p class="small-muted"><strong>Why this score?</strong></p>
+    <ul class="small-muted">
+      {% for r in trust_score.reasons %}
+        <li>{{ r }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+
+{% if ai_explanation %}
+<div class="card ai-card">
+
+  <h4 class="ai-title">
+    🧠 AI Trust Assessment
+  </h4>
+
+  <div class="ai-explain-box">
+    {% for line in ai_explanation.splitlines %}
+{% if "Recommendation:" in line %}
+<div class="ai-recommendation-inline">
+    <span class="ai-rec-label">Recommendation:</span>
+    <span class="ai-rec-text">
+        {{ line|cut:"Recommendation:" }}
+    </span>
+</div>
+
+
+      {% elif line %}
+        {% if line == "Explanation:" or line == "Changed Fields:" %}
+  <p class="ai-line ai-heading">{{ line }}</p>
+{% else %}
+  <p class="ai-line">{{ line }}</p>
+{% endif %}
+
+      {% endif %}
+
+    {% endfor %}
+  </div>
+
+  <div class="ai-footer">
+    Generated automatically using AI + blockchain verification
+  </div>
+</div>
+{% endif %}
+
+
+<!-- BLOCKCHAIN DETAILS -->
+<div class="card">
+  <h4>Blockchain Details</h4>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+
+    <div>
+      <div class="meta-label">Block Number</div>
+      <div class="meta-value">
+        {{ tx_details.block_number|default:"—" }}
+      </div>
+    </div>
+
+    <div>
+      <div class="meta-label">Mined On</div>
+      <div class="meta-value">
+        {{ tx_details.timestamp|default:"—" }}
+      </div>
+    </div>
+
+    <div>
+      <div class="meta-label">Gas Used</div>
+      <div class="meta-value">
+        {{ tx_details.gas_used|default:"—" }}
+      </div>
+    </div>
+
+    <div>
+      <div class="meta-label">Gas Limit</div>
+      <div class="meta-value">
+        {{ tx_details.gas_limit|default:"—" }}
+      </div>
+    </div>
+
+  </div>
+
+  <hr style="margin:16px 0;border-color:#eee;">
+
+  <div class="meta-label">Block Hash</div>
+  <div class="hash-panel">
+    <code class="hash-text">
+      {{ tx_details.block_hash|default:"—" }}
+    </code>
+  </div>
+
+  <div style="margin-top:12px;">
+    <div class="meta-label">From</div>
+    <div class="hash-panel">
+      <code class="hash-text">
+        {{ tx_details.from_address|default:"—" }}
+      </code>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;">
+    <div class="meta-label">To</div>
+    <div class="hash-panel">
+      <code class="hash-text">
+        {{ tx_details.to_address|default:"—" }}
+      </code>
+    </div>
+  </div>
+
+</div>
+<!-- BLOCKCHAIN DETAILS -->
+<div class="card">
+  <h4>Blockchain Details</h4>
+
+  <div class="meta-label">Transaction Hash</div>
+  <div class="hash-panel">
+    <code class="hash-text">{{ tx_hash|default:"—" }}</code>
+
+    {% if tx_hash %}
+      <a class="explorer-link"
+         href="https://etherscan.io/tx/{{ tx_hash }}"
+         target="_blank">
+        View on Etherscan
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- HASH COMPARISON -->
+<div class="card">
+  <h4>🔐 Hash Comparison</h4>
+
+  <div class="hash-grid">
+    <!-- Snapshot Hash -->
+    <div>
+      <div class="meta-label">Snapshot Hash</div>
+      <div class="hash-box">
+        <code>{{ stored_hash|default:"—" }}</code>
+      </div>
+    </div>
+
+    <!-- On-chain Hash -->
+    <div>
+      <div class="meta-label">On-Chain Hash</div>
+      <div class="hash-box">
+        <code>{{ onchain_hash|default:"—" }}</code>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="hash-box {% if stored_hash != onchain_hash %}hash-danger{% endif %}">
+
+
+<!-- SNAPSHOT JSON -->
+{% if snapshot_json %}
+<div class="card">
+  <h4>Snapshot (Applied Resume)</h4>
+  <details>
+    <summary>View stored snapshot JSON</summary>
+    <pre class="snapshot-pre">{{ snapshot_json }}</pre>
+  </details>
+</div>
+{% endif %}
+
+<!-- FIELD MISMATCHES -->
+{% if local_check and local_check.field_mismatches %}
+<div class="card">
+  <h4>Per-field mismatches</h4>
+
+  <table class="table-mismatch" style="width:100%;">
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Stored Hash</th>
+        <th>Recomputed Hash</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for field, diff in local_check.field_mismatches.items %}
+      <tr>
+        <td>{{ field }}</td>
+        <td><code>{{ diff.stored|default:"—" }}</code></td>
+        <td><code>{{ diff.recomputed|default:"—" }}</code></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+<!-- BLOCKCHAIN DETAILS -->
+
+<!-- APPLICATION INFO -->
+{% if application %}
+<div class="card">
+  <h4>Application Info</h4>
+
+  <div class="meta-label">Applicant</div>
+  <div class="meta-value">
+    {{ application.full_name|default:application.user.user_name }}
+  </div>
+
+  <div class="meta-label">Applied At</div>
+  <div class="meta-value">
+    {{ application.applied_at }}
+  </div>
+
+  <div class="meta-label">Status</div>
+  <div class="meta-value">
+    {{ application.status }}
+  </div>
+</div>
+{% endif %}
+
+{% endif %}
+</div>
+
+{% endblock %}

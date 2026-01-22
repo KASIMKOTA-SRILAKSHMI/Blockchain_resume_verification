@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>{{ resume.fullName }} - Resume</title>
+<style>
+/* Reset & sizing to match PDF mm margins */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;               /* remove body padding (was causing mismatch) */
+    -webkit-print-color-adjust: exact;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 12pt;
+    color: #000;
+    background: #fff;
+    /* don't add top/bottom spacing here — pdf margins control that */
+}
+
+/* Resume container: use mm units to align with wkhtmltopdf margins */
+.resume-container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 8mm;                             /* use mm not px */
+    border: 1px solid #000;
+    /* Ensure the container fills the printable area of an A4 page
+       A4 height = 297mm. Subtract top+bottom margins (12mm + 12mm = 24mm).
+       This makes the container height predictable for a single-page resume.
+       If your margins differ, update the calc accordingly. */
+    min-height: calc(297mm - 24mm);           /* 297mm - (top+bottom) */
+    /* allow content to flow onto next page if long */
+    page-break-inside: avoid;
+}
+
+/* Headings / spacing */
+h1 { font-size: 20pt; margin: 0 0 4px 0; }
+h2 { font-size: 16pt; margin: 16px 0 6px 0; }
+p { margin: 2px 0; line-height: 1.25; }
+ul { margin: 6px 0 6px 20px; padding: 0; }
+li { margin-bottom: 4px; }
+
+/* tags */
+span.tag {
+    display: inline-block;
+    background: #eee;
+    padding: 2px 6px;
+    margin: 2px 4px 2px 0;
+    font-size: 10pt;
+    line-height: 1;
+}
+
+/* sections */
+.section { margin-top: 12px; }
+
+/* small helpers for multi-page resumes */
+@media print {
+  .resume-container { page-break-inside: avoid; }
+  h2 { page-break-after: avoid; }
+}
+
+/* If you want vertical centering when resume is very short, uncomment:
+html, body { display:flex; align-items:center; justify-content:center; }
+.resume-container { min-height: auto; }
+*/
+</style>
+</head>
+<body>
+<div class="resume-container">
+
+<!-- Header -->
+<h1>{{ resume.fullName }}</h1>
+<p>{{ resume.title }}</p>
+<p>Email: {{ resume.email }}</p>
+<p>Phone: {{ resume.phone }}</p>
+{% if resume.location %}<p>Location: {{ resume.location }}</p>{% endif %}
+{% if resume.linkedin %}<p>LinkedIn: {{ resume.linkedin }}</p>{% endif %}
+{% if resume.github %}<p>GitHub: {{ resume.github }}</p>{% endif %}
+
+<!-- Summary -->
+{% if resume.summary %}
+<div class="section">
+<h2>Summary</h2>
+<p>{{ resume.summary }}</p>
+</div>
+{% endif %}
+
+<!-- Education -->
+{% if resume.education %}
+<div class="section">
+<h2>Education</h2>
+{% for edu in resume.education %}
+<p><strong>{{ edu.degree|default:edu }}</strong> — {{ edu.institution|default:'' }}</p>
+<p>{{ edu.fieldOfStudy|default:'' }}</p>
+<p>{{ edu.startDate|default:'' }} – {{ edu.endDate|default:'' }}</p>
+{% endfor %}
+</div>
+{% endif %}
+
+<!-- Experience -->
+{% if resume.experience %}
+<div class="section">
+<h2>Experience</h2>
+{% for exp in resume.experience %}
+<p><strong>{{ exp.title|default:exp }}</strong> — {{ exp.company|default:'' }}</p>
+<p>{{ exp.location|default:'' }}</p>
+<p>{{ exp.startDate|default:'' }} – {{ exp.endDate|default:'' }}</p>
+{% if exp.responsibilities %}
+<ul>
+{% for r in exp.responsibilities %}
+<li>{{ r }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endfor %}
+</div>
+{% endif %}
+
+<!-- Skills -->
+{% if resume.skills %}
+<div class="section">
+<h2>Skills</h2>
+{% for skill in resume.skills %}
+<span class="tag">{% if skill.name %}{{ skill.name }}{% else %}{{ skill }}{% endif %}{% if skill.level %} – {{ skill.level }}{% endif %}</span>
+{% endfor %}
+</div>
+{% endif %}
+
+<!-- Projects -->
+{% if resume.projects %}
+<div class="section">
+<h2>Projects</h2>
+{% for proj in resume.projects %}
+<p><strong>{{ proj.name|default:proj }}</strong></p>
+<p>{{ proj.description|default:'' }}</p>
+{% endfor %}
+</div>
+{% endif %}
+
+<!-- Languages -->
+{% if resume.languages %}
+<div class="section">
+<h2>Languages</h2>
+{% for lang in resume.languages %}
+<span class="tag">{{ lang }}</span>
+{% endfor %}
+</div>
+{% endif %}
+
+<!-- Certifications -->
+{% if resume.certifications %}
+<div class="section">
+<h2>Certifications</h2>
+{% for cert in resume.certifications %}
+<span class="tag">{% if cert.name %}{{ cert.name }}{% else %}{{ cert }}{% endif %}{% if cert.issuer %} – {{ cert.issuer }}{% endif %}{% if cert.date %} ({{ cert.date }}){% endif %}</span>
+{% endfor %}
+</div>
+{% endif %}
+
+<!-- Achievements -->
+{% if resume.achievements %}
+<div class="section">
+<h2>Achievements</h2>
+{% for ach in resume.achievements %}
+<span class="tag">{% if ach.title %}{{ ach.title }}{% else %}{{ ach }}{% endif %}{% if ach.description %} – {{ ach.description }}{% endif %}</span>
+{% endfor %}
+</div>
+{% endif %}
+
+</div>
+</body>
+</html>

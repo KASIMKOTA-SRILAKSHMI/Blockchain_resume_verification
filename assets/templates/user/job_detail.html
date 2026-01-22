@@ -1,0 +1,111 @@
+{% extends "base_user.html" %}
+{% block content %}
+
+<style>
+.job-detail-card {
+    border-radius: 14px;
+    padding: 30px;
+    background: #ffffff;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.job-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.job-meta i {
+    color: #6b7280;
+}
+
+.job-section-title {
+    margin-top: 25px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.apply-btn {
+    background: #f4c430;
+    border: none;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.apply-btn:hover {
+    background: #e5b124;
+}
+</style>
+
+
+<div class="container mt-4">
+    <div class="job-detail-card">
+
+        <h2 class="job-title">{{ job.title }}</h2>
+
+        <span class="badge" style="
+            background:#fff3c6;
+            color:#8a6a00;
+            padding:6px 12px;
+            border-radius:8px;
+            font-weight:600;">
+            {{ job.employment_type }}
+        </span>
+
+        <div class="job-meta mt-3">
+            <p class="mb-1">
+                <i class="fa fa-building me-2"></i> 
+                {{ job.employer.company_name }}
+            </p>
+            <p>
+                <i class="fa fa-map-marker-alt me-2"></i> 
+                {{ job.location }}
+            </p>
+        </div>
+
+
+        <div class="mt-4">
+            <h4 class="job-section-title">Description</h4>
+            <p style="color:#374151;">{{ job.description }}</p>
+        </div>
+
+
+        <div class="mt-4">
+            <h4 class="job-section-title">Skills Required</h4>
+            <p style="color:#374151;">{{ job.skills_required }}</p>
+        </div>
+{% if job.experience_required %}
+<div class="mt-4">
+    <h4 class="job-section-title">Experience Required</h4>
+    <p style="color:#374151;">{{ job.experience_required }}</p>
+</div>
+{% endif %}
+{% if job.education_required %}
+<div class="mt-4">
+    <h4 class="job-section-title">Education Required</h4>
+    <p style="color:#374151;">{{ job.education_required }}</p>
+</div>
+{% endif %}
+{% if job.salary_range %}
+<div class="mt-4">
+    <h4 class="job-section-title">Salary Range</h4>
+    <p style="color:#374151;">{{ job.salary_range }}</p>
+</div>
+{% endif %}
+{% if job.benefits %}
+<div class="mt-4">
+    <h4 class="job-section-title">Benefits</h4>
+    <p style="color:#374151;">{{ job.benefits }}</p>
+</div>
+{% endif %}
+
+        <a href="{% url 'apply_job' job.id %}" class="btn apply-btn w-100 mt-4">
+            Apply Now
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

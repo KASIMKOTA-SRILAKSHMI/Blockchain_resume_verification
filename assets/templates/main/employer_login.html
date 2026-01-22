@@ -1,0 +1,64 @@
+{% extends 'base-main.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .btn-custom {
+        background-color: #ffc019;  /* button color */
+        color: #fff;
+        
+        transition: 0.3s ease-in-out;
+    }
+
+    .btn-custom:hover {
+        background-color: #fff;   /* hover color */
+        border-color: #ffc019;      /* zoom effect */
+        
+    }
+</style>
+<section class="page-title-section d-flex align-items-center position-relative"
+  style="background: url('{% static "main/img/services-1.jpg" %}') center center/cover no-repeat; height: 45vh;">
+
+  <!-- Black Overlay -->
+  <div class="position-absolute top-0 start-0 w-100 h-100" 
+       style="background: rgba(0, 0, 0, 0.55);">
+  </div>
+
+  <div class="container text-center text-white position-relative" data-aos="fade-down">
+    <h1 class="fw-bold display-5">Employer Login</h1>
+
+    <p class="mt-2">
+        Log in to access authenticated, blockchain-verified resumes and manage your hiring dashboard.
+    </p>
+  </div>
+
+</section>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+                <h3 class="text-center mb-3 fw-bold">Employer Login</h3>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Password</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+
+                    <button class="btn btn-custom w-100">Login</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

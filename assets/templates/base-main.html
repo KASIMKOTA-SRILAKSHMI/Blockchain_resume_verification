@@ -1,0 +1,275 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>{% block title %}Blockchain Resume Platform{% endblock %}</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Roboto:wght@300;400;500;700&family=Work+Sans:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS -->
+  <link href="{% static 'main/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'main/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'main/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet">
+  <link href="{% static 'main/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'main/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'main/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link href="{% static 'main/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header id="header" class="header d-flex align-items-center">
+    <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
+
+      <a href="/" class="logo d-flex align-items-center">
+        <h1>
+          <i class="bi bi-file-earmark-person" style="color: #feb900;"></i>
+          <span style="color: #feb900;"> Blockchain-Based Resume Verification</span>
+        </h1>
+      </a>
+
+      <i class="mobile-nav-toggle mobile-nav-show bi bi-list"></i>
+      <i class="mobile-nav-toggle mobile-nav-hide d-none bi bi-x"></i>
+      
+   <nav id="navbar" class="navbar">
+  <ul>
+    <li><a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+
+    <li><a href="/about/" class="{% if request.path == '/about/' %}active{% endif %}">About</a></li>
+
+    <!-- Login Dropdown -->
+<li class="dropdown">
+
+  <!-- Highlight the main dropdown when any login page is active -->
+  <a href="#"
+     class="{% if 'login' in request.path %}active{% endif %}">
+     Login ⏷
+  </a>
+
+  <ul class="dropdown-menu">
+
+    <!-- Job Seeker Login -->
+    <li>
+      <a href="{% url 'jobseeker_login' %}"
+         class="{% if request.path == '/jobseeker-login/' %}active{% endif %}">
+         Job Seeker Login
+      </a>
+    </li>
+
+    <!-- Employer Login -->
+    <li>
+      <a href="{% url 'employer_login' %}"
+         class="{% if request.path == '/employer-login/' %}active{% endif %}">
+         Employer Login
+      </a>
+    </li>
+
+    <!-- Admin Login -->
+    <li>
+      <a href="{% url 'admin_login' %}"
+         class="{% if request.path == '/admin-login/' %}active{% endif %}">
+         Admin Login
+      </a>
+    </li>
+
+  </ul>
+</li>
+
+
+    <!-- Sign Up Dropdown -->
+    <li class="dropdown">
+      <a href="#"
+         class="{% if 'jobseeker-signup' in request.path or 'employer-signup' in request.path %}active{% endif %}">
+         Sign Up ⏷
+      </a>
+
+      <ul class="dropdown-menu">
+        <li>
+          <a href="{% url 'jobseeker_signup' %}"
+             class="{% if 'jobseeker-signup' in request.path %}active{% endif %}">
+             Job Seeker Sign Up
+          </a>
+        </li>
+
+        <li>
+          <a href="{% url 'employer_signup' %}"
+             class="{% if 'employer-signup' in request.path %}active{% endif %}">
+             Employer Sign Up
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <li><a href="/contact/" class="{% if request.path == '/contact/' %}active{% endif %}">Contact</a></li>
+  </ul>
+</nav>
+
+
+    </div>
+  </header>
+  <!-- ==================== END NAVBAR ==================== -->
+
+
+  <!-- ==================== PAGE CONTENT ==================== -->
+  <main id="main">
+    {% block content %}
+    {% endblock %}
+  </main>
+  <!-- ==================== END PAGE CONTENT ==================== -->
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="footer" class="footer">
+    <div class="footer-content position-relative">
+      <div class="container">
+        <div class="row">
+
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-info">
+              <h3>Blockchain-Based Digital Resume Platform</h3>
+              <p>
+                2nd Floor, Siris Rd <br>
+                Near L.B Nagar Metro, Pillar No A1662<br>
+                Snehapuri Colony, Hyderabad<br><br>
+                <strong>Phone:</strong> +91 8555 8879 86<br>
+                <strong>Email:</strong> info@codebook.com<br>
+              </p>
+              <div class="social-links d-flex mt-3">
+                <a href="#"><i class="bi bi-twitter"></i></a>
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-3 footer-links">
+            <h4>Useful Links</h4>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/about/">About us</a></li>
+              <li><a href="/services/">Services</a></li>
+              <li><a href="#">Terms of service</a></li>
+              <li><a href="#">Privacy policy</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-md-3 footer-links">
+            <h4>Our Services</h4>
+            <ul>
+                <li><a href="#">Resume Verification</a></li>
+                <li><a href="#">Blockchain Certificate Storage</a></li>
+                <li><a href="#">Job Recommendations</a></li>
+                <li><a href="#">Skill Assessment</a></li>
+                <li><a href="#">Career Analytics</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-3 footer-links">
+            <h4>Our Vision</h4>
+            <p>
+              "Empowering careers with secure, verifiable, and transparent resumes using blockchain technology."
+            </p>
+          </div>
+<div class="footer-legal text-center position-relative">
+      <div class="container">
+        <div class="copyright">
+          &copy; Copyright <strong><span> Blockchain-Based Digital Resume Platform</span></strong>. All Rights Reserved
+        </div>
+       
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- ==================== END FOOTER ==================== -->
+
+  <!-- Vendor JS -->
+  <script src="{% static 'main/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'main/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'main/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'main/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'main/vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+  <!-- Main JS -->
+  <script src="{% static 'main/js/main.js' %}"></script>
+<script>
+window.addEventListener("scroll", function () {
+    const header = document.querySelector(".header");
+
+    if (window.scrollY > 50) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+});
+</script>
+<script>
+window.addEventListener("scroll", function () {
+    if (window.scrollY > 50) {
+        document.body.classList.add("scrolled-down");
+    } else {
+        document.body.classList.remove("scrolled-down");
+    }
+});
+</script>
+
+ 
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    {% if messages %}
+          {% for message in messages %}
+            {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+              <script>swal({ title: "Success!", text: "{{ message }}", icon: "success", button: "OK" });</script>
+            {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+              <script>swal({ title: "Warning!", text: "{{ message }}", icon: "warning", button: "OK" });</script>
+            {% elif message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
+              <script>swal({ title: "Info!", text: "{{ message }}", icon: "info", button: "OK" });</script>
+            {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+              <script>swal({ title: "Error!", text: "{{ message }}", icon: "error", button: "OK" });</script>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+<div class="mobile-nav-overlay"></div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const body = document.querySelector("body");
+    const mobileNavShow = document.querySelector(".mobile-nav-show");
+    const mobileNavHide = document.querySelector(".mobile-nav-hide");
+    const mobileNavOverlay = document.querySelector(".mobile-nav-overlay");
+
+    function openMobileNav() {
+        body.classList.add("mobile-nav-active");
+        mobileNavShow.classList.add("d-none");
+        mobileNavHide.classList.remove("d-none");
+        mobileNavOverlay.style.display = "block";
+    }
+
+    function closeMobileNav() {
+        body.classList.remove("mobile-nav-active");
+        mobileNavShow.classList.remove("d-none");
+        mobileNavHide.classList.add("d-none");
+        mobileNavOverlay.style.display = "none";
+    }
+
+    mobileNavShow.addEventListener("click", openMobileNav);
+    mobileNavHide.addEventListener("click", closeMobileNav);
+    mobileNavOverlay.addEventListener("click", closeMobileNav);
+});
+</script>
+
+</body>
+</html>

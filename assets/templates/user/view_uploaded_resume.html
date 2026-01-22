@@ -1,0 +1,30 @@
+{% extends "base_user.html" %}
+{% block content %}
+
+<h3 class="mb-3">Uploaded Resume</h3>
+
+<div class="card p-4 shadow-sm rounded-4">
+
+  <p><strong>File:</strong> {{ resume.original_filename }}</p>
+  <p><strong>Uploaded At:</strong> {{ resume.uploaded_at }}</p>
+  <p><strong>Blockchain Network:</strong> {{ resume.chain_name|default:"—" }}</p>
+  <p><strong>Transaction Hash:</strong>
+    {% if resume.tx_hash %}
+      <code>{{ resume.tx_hash }}</code>
+    {% else %}
+      —
+    {% endif %}
+  </p>
+
+  <hr>
+
+  <iframe
+      src="{{ resume.file.url }}"
+      width="100%"
+      height="600"
+      style="border:1px solid #ddd;border-radius:8px;">
+  </iframe>
+
+</div>
+
+{% endblock %}

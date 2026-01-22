@@ -1,0 +1,106 @@
+{% extends 'base-main.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ==================== PAGE BANNER ==================== -->
+<section class="page-title-section d-flex align-items-center position-relative"
+  style="background: url('{% static "main/img/services-1.jpg" %}') center center/cover no-repeat; height: 45vh;">
+
+  <!-- Black Overlay -->
+  <div class="position-absolute top-0 start-0 w-100 h-100" 
+       style="background: rgba(0, 0, 0, 0.55);">
+  </div>
+
+  <div class="container text-center text-white position-relative" data-aos="fade-down">
+    <h1 class="fw-bold display-5">Contact Us</h1>
+    <p class="mt-2">We’re here to assist you anytime.</p>
+  </div>
+
+</section>
+
+
+<!-- ==================== CONTACT SECTION ==================== -->
+<section class="py-5">
+  <div class="container" data-aos="fade-up">
+
+    <div class="row g-5">
+
+      <!-- CONTACT FORM -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow p-4 rounded-4 ">
+          <h4 class="fw-bold mb-3">Send Us a Message</h4>
+
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group mb-3">
+              <input type="text" class="form-control custom-input" placeholder="Your Name" name="Name" required>
+            </div>
+
+            <div class="form-group mb-3">
+              <input type="email" class="form-control custom-input" placeholder="Your Email" name="Email" required>
+            </div>
+
+            <div class="form-group mb-3">
+              <input type="text" class="form-control custom-input" placeholder="Phone" name="Phone">
+            </div>
+
+            <div class="form-group mb-3">
+              <input type="text" class="form-control custom-input" placeholder="Subject" name="Subject">
+            </div>
+
+            <div class="form-group mb-4">
+              <textarea class="form-control custom-input" rows="4" placeholder="Leave a message here" name="Message"></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit w-100 py-2 fw-bold mb-2">Send Message</button>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- CONTACT INFO + MAP -->
+      <div class="col-lg-6">
+
+        <div class="info-card d-flex align-items-start mb-4 p-2 shadow-sm rounded-4">
+          <div class="info-icon me-2">📍</div>
+          <div>
+            <h5 class="fw-bold mb-1">Address</h5>
+            <p class="mb-0">Siris Rd, Snehapuri Colony, Hyderabad, Telangana 500074</p>
+          </div>
+        </div>
+
+        <div class="info-card d-flex align-items-start mb-4 p-2 shadow-sm rounded-4">
+          <div class="info-icon me-2">✉️</div>
+          <div>
+            <h5 class="fw-bold mb-1">Mail Us</h5>
+            <p class="mb-0">info@codebook.in</p>
+          </div>
+        </div>
+
+        <div class="info-card d-flex align-items-start mb-4 p-2 shadow-sm rounded-4">
+          <div class="info-icon me-2">📞</div>
+          <div>
+            <h5 class="fw-bold mb-1">Telephone</h5>
+            <p class="mb-0">+91 8555887986</p>
+          </div>
+        </div>
+
+        <!-- MAP -->
+        <div class="map-box shadow-sm rounded-4 overflow-hidden">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m23!1m12!1m3!1d121863.63386602017!2d78.46698813652313!3d17.35225013192417!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m8!3e6!4m0!4m5!1s0x3bcb9978d5a0a633%3A0x7f965425ffaf7960!2s%232nd%20Floor%2C%20Siris%20Rd%2C%20Near%20L.B%20Nagar%20Metro%20Station%20Pillar%20No%2C%20A1662%2C%20Snehapuri%20Colony%2C%20Hyderabad%2C%20Telangana%20500074!3m2!1d17.3522609!2d78.5493223!5e0!3m2!1sen!2sin!4v1755071063318!5m2!1sen!2sin"
+            width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% endblock %}

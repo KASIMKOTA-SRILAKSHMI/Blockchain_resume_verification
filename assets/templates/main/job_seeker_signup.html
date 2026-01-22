@@ -1,0 +1,181 @@
+{% extends 'base-main.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  /* Theme */
+  .btn-custom {
+    background-color: #ffc019;
+    color: #fff;
+    transition: .25s ease;
+    border-radius: 50px;
+    padding: 10px 24px;
+    border: none;
+    display: inline-block;
+  }
+  .btn-custom:hover { background: #fff; color:#000; border:1px solid #ffc019; }
+
+  .card-custom {
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  }
+  .form-label { font-weight: 600; margin-bottom: 6px; display:block; }
+
+  /* --- KEY FIXES: consistent widths and box-sizing --- */
+  .form-control {
+    box-sizing: border-box;     /* include padding/border in width */
+    width: 100% !important;     /* force 100% of column width */
+    min-height: 44px;
+    border-radius: 6px;
+    padding: .56rem .75rem;
+  }
+  textarea.form-control { min-height: 120px; padding-top: .6rem; }
+
+  /* file input looks different across browsers — wrap it for consistency */
+  .file-wrap { display:block; }
+  input[type="file"].form-control {
+    padding: .35rem .75rem;
+    height: auto;
+  }
+  .equal-height {
+    min-height: 120px !important;
+    height: 120px !important;
+}
+
+
+  /* Two-column grid on md+; single column on small screens */
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media(min-width: 768px) {
+    .form-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Make "Address" full width (span both columns) */
+  .full-row { grid-column: 1 / -1; }
+
+  /* tidy spacing between label + control */
+  .form-group { margin-bottom: 0; }
+
+  /* center button & keep it below the form nicely */
+  .btn-row { text-align:center; margin-top: 22px; }
+  .btn-custom { min-width: 260px; }
+
+  /* keep overall container width comfortable */
+  .card-body { padding: 22px; }
+</style>
+
+<section class="page-title-section d-flex align-items-center position-relative"
+  style="background: url('{% static "main/img/services-1.jpg" %}') center center/cover no-repeat; height: 40vh;">
+  <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.55);"></div>
+  <div class="container text-center text-white position-relative" data-aos="fade-down">
+    <h1 class="fw-bold display-5">Job Seeker Registration</h1>
+    <p class="mt-2">Create your blockchain-secured digital resume and start applying for verified job opportunities.</p>
+  </div>
+</section>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10">
+      <div class="card card-custom">
+        <div class="card-header text-white text-center py-3" style="background:#ffc019;">
+          <h4 class="mb-0">Job Seeker Registration</h4>
+        </div>
+
+        <div class="card-body">
+          <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- GRID: 2 columns on md+, 1 on small -->
+            <div class="form-grid">
+
+              <!-- Full Name -->
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="name" class="form-control" placeholder="Enter your full name" required>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-control" placeholder="example@gmail.com" required>
+              </div>
+
+              <!-- Password -->
+              <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" minlength="6" required>
+              </div>
+
+              <!-- Age -->
+              <div class="form-group">
+                <label class="form-label">Age</label>
+                <input type="number" name="age" class="form-control" min="18" placeholder="e.g., 25" required>
+              </div>
+
+              <!-- Contact -->
+              <div class="form-group">
+                <label class="form-label">Contact Number</label>
+                <input type="text" name="contact" class="form-control" placeholder="9876543210" required>
+              </div>
+
+              <!-- Upload Profile Image (file) -->
+              <div class="form-group file-wrap">
+                <label class="form-label">Upload Profile Image</label>
+                <input type="file" name="image" class="form-control" accept="image/*">
+              </div>
+
+              <!-- Highest Qualification -->
+              <div class="form-group">
+                <label class="form-label">Highest Qualification</label>
+                <select name="qualification" class="form-control" required>
+                  <option value="">Select Qualification</option>
+                  <option value="High School">High School</option>
+                  <option value="Diploma">Diploma</option>
+                  <option value="Bachelor's">Bachelor's Degree</option>
+                  <option value="Master's">Master's Degree</option>
+                  <option value="PhD">PhD</option>
+                </select>
+              </div>
+
+              <!-- Experience Type -->
+              <div class="form-group">
+                <label class="form-label">Experience Type</label>
+                <select name="experience_type" class="form-control" required>
+                  <option value="">Select</option>
+                  <option value="Fresher">Fresher</option>
+                  <option value="Experienced">Experienced</option>
+                </select>
+              </div>
+
+              <!-- Skills -->
+             <!-- Skills (made tall like textarea) -->
+<div class="form-group">
+  <label class="form-label">Skills</label>
+  <textarea name="skills" class="form-control" rows="4"
+            placeholder="e.g., Python, HTML, Communication" required></textarea>
+</div>
+
+
+<!-- Address (already textarea, just add equal-height class) -->
+<div class="form-group">
+  <label class="form-label">Address</label>
+  <textarea name="address" class="form-control equal-height"
+            placeholder="City, State" required></textarea>
+</div>
+
+
+            </div> <!-- end form-grid -->
+
+            <div class="row">
+              <div class="col-12 btn-row">
+                <button class="btn btn-custom" type="submit">Register as Job Seeker</button>
+              </div>
+            </div>
+
+          </form>
+        </div> <!-- card-body -->
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

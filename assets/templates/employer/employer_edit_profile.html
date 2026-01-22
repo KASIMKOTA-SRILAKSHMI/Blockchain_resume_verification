@@ -1,0 +1,160 @@
+{% extends "employer_base.html" %}
+{% block content %}
+
+<style>
+/* ===== Theme Variables ===== */
+:root {
+    --gold: #f4c430;
+    --gold-dark: #e0b220;
+    --card-bg: #ffffff;
+    --muted: #6b7280;
+    --radius: 18px;
+    --shadow: 0 8px 28px rgba(15,23,42,0.08);
+    --shadow-hover: 0 14px 40px rgba(15,23,42,0.14);
+}
+
+/* ===== Main Form Card ===== */
+.edit-card {
+    max-width: 700px;
+    margin: auto;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    transition: .25s ease;
+}
+.edit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ===== Section Heading ===== */
+.section-title {
+    font-weight: 700;
+    color: #111827;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* ===== Profile Image ===== */
+.profile-img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* ===== Input Fields ===== */
+input.form-control, textarea.form-control {
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    background: #fafafa;
+    padding: 10px 12px;
+    transition: .2s;
+}
+input.form-control:focus, textarea.form-control:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(244,196,48,0.25);
+}
+
+/* ===== Separator ===== */
+.gold-line {
+    height: 4px;
+    width: 100px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+    border-radius: 50px;
+    margin: 18px 0;
+}
+
+/* ===== Update Button ===== */
+.btn-update {
+    background: var(--gold);
+    color: #111;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 12px;
+    width: 100%;
+    transition: .25s;
+}
+.btn-update:hover {
+    background: var(--gold-dark);
+    color: #111;
+}
+</style>
+
+
+
+<h2 class="fw-bold mb-4" style="color:#111;">Edit Profile</h2>
+
+<div class="edit-card">
+
+    <!-- Profile Image -->
+    <div class="text-center mb-4">
+        {% if employer.image %}
+            <img src="{{ employer.image.url }}" class="profile-img">
+        {% else %}
+            <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" class="profile-img">
+        {% endif %}
+    </div>
+
+    <div class="gold-line"></div>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Upload Image -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Change Profile Image</label>
+            <input type="file" name="image" class="form-control">
+        </div>
+
+        <!-- Personal Details -->
+        <h5 class="section-title">Personal Details</h5>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Name</label>
+            <input type="text" name="name" value="{{ employer.name }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Company Name</label>
+            <input type="text" name="company" value="{{ employer.company_name }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Contact</label>
+            <input type="text" name="contact" value="{{ employer.contact }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Address</label>
+            <textarea name="address" class="form-control">{{ employer.address }}</textarea>
+        </div>
+
+        <!-- Password -->
+        <h5 class="section-title">Change Password (optional)</h5>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Current Password</label>
+            <input type="password" name="current_password" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">New Password</label>
+            <input type="password" name="new_password" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Confirm New Password</label>
+            <input type="password" name="confirm_password" class="form-control">
+        </div>
+
+        <button class="btn-update">Update Profile</button>
+
+    </form>
+</div>
+
+{% endblock %}

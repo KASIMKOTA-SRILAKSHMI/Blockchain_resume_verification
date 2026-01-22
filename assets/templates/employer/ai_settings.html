@@ -1,0 +1,101 @@
+{% extends "employer_base.html" %}
+
+{% block content %}
+<style>
+     .verify-dialog {
+    border: none;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+.verify-dialog::backdrop {
+    background: rgba(0,0,0,0.45);
+}
+</style>
+<div class="container mt-4">
+
+  <h3>🤖 Gemini AI Settings</h3>
+
+  <p class="text-muted">
+    Manage your Gemini AI API key used for resume analysis and job matching.
+  </p>
+
+  <div class="card mt-3">
+  <div class="card-body d-flex justify-content-between align-items-center">
+    <div>
+      <p class="mb-1 text-muted" style="font-size:13px;">
+         Controls your Gemini AI features and availability.
+      </p>
+
+      <strong>Status:</strong>
+
+      {% if ai_status == "active" %}
+        <span class="badge bg-success">Active</span>
+      {% elif ai_status == "quota" %}
+        <span class="badge bg-warning text-dark">Quota Exceeded</span>
+      {% elif ai_status == "invalid" %}
+        <span class="badge bg-danger">Invalid Key</span>
+      {% else %}
+        <span class="badge bg-secondary">Not Set</span>
+      {% endif %}
+    </div>
+
+    <button class="btn btn-warning" onclick="openAIKeyDialog()">
+      Update AI Key
+    </button>
+  </div>
+</div>
+
+</div>
+
+{% include "ai_key_dialog.html" %}
+<script>
+function closeKeyDialog() {
+  document.getElementById("aiKeyDialog").close();
+}
+</script>
+
+<script>
+function openAIKeyDialog() {
+  document.getElementById("aiKeyDialog").showModal();
+}
+</script>
+<script>
+document.getElementById("aiKeyForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const apiKey = document.getElementById("ai_key_input").value;
+
+  fetch("/ai/save-key/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRFToken": "{{ csrf_token }}"
+    },
+    body: JSON.stringify({ api_key: apiKey })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      swal({
+  title: "Success",
+  text: "Your Gemini AI key has been saved successfully",
+  icon: "success",
+  timer: 2000,
+  buttons: false
+});
+
+      closeKeyDialog();
+    } else {
+      Swal.fire("Error", data.error || "Failed to save key", "error");
+    }
+  })
+  .catch(() => {
+    Swal.fire("Error", "Server error while saving key", "error");
+  });
+});
+</script>
+{% endblock %}

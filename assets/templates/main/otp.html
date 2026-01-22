@@ -1,0 +1,140 @@
+{% extends "base-main.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+    .otp-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #cbdadaff, #fafcfcff);
+        padding: 40px 20px;
+    }
+    .otp-card {
+        background: #e6f0ef;
+        border-radius: 16px;
+        padding: 40px 30px;
+        max-width: 400px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        animation: fadeInUp 0.8s ease-in-out;
+    }
+    .otp-card h2 {
+        color: #ffc019;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+    .otp-card p {
+        color: #333;
+        margin-bottom: 20px;
+    }
+    .otp-input-group {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 25px;
+    }
+    .otp-input {
+        width: 60px;
+        height: 60px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: 600;
+        border: 2px solid #ffc019;
+        border-radius: 10px;
+        outline: none;
+        transition: all 0.3s ease;
+        background: #fff;
+        color: #ffc019;
+    }
+    .otp-input:focus {
+        border-color: #ffc019;
+        box-shadow: #ffc019;
+    }
+    .btn-verify {
+        background: #ffc019;
+        color: #e6f0ef;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 20px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+    }
+    .btn-verify:hover {
+        background: #ffc019;
+    }
+    .resend-link {
+        display: inline-block;
+        margin-top: 15px;
+        font-size: 14px;
+        color: #ffc019;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+    .resend-link:hover {
+        color: #ffc019;
+        text-decoration: underline;
+    }
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="otp-container">
+    <div class="otp-card">
+        <h2>Enter OTP Code</h2>
+        <p>A 4-digit code has been sent to your email: <strong>{{ user_email }}</strong></p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} mt-2">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form id="otpForm" action="{% url 'otp' %}" method="POST">
+            {% csrf_token %}
+            <div class="otp-input-group">
+                <input type="text" class="otp-input" name="otp1" maxlength="1" pattern="\d" required>
+                <input type="text" class="otp-input" name="otp2" maxlength="1" pattern="\d" required>
+                <input type="text" class="otp-input" name="otp3" maxlength="1" pattern="\d" required>
+                <input type="text" class="otp-input" name="otp4" maxlength="1" pattern="\d" required>
+            </div>
+            <button type="submit" class="btn-verify">Verify OTP</button>
+            <a href="{% url 'jobseeker_signup' %}" class="resend-link">Didn't receive the code? Resend</a>
+        </form>
+    </div>
+</div>
+
+<script>
+    const inputs = document.querySelectorAll(".otp-input");
+
+    inputs.forEach((input, index) => {
+        input.addEventListener("input", () => {
+            if (input.value.length === 1 && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+        });
+
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Backspace" && !input.value && index > 0) {
+                inputs[index - 1].focus();
+            }
+        });
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% endblock %}

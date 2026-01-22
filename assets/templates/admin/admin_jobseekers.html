@@ -1,0 +1,248 @@
+{% extends 'admin_base.html' %}
+
+{% block content %}
+
+<style>
+/* ---------- Theme Variables ---------- */
+:root{
+    --accent-yellow: #f2c230;
+    --dark-text: #222;
+    --muted: #7b7b7b;
+    --card-bg: #fff;
+    --table-radius: 14px;
+    --shadow-1: 0 6px 18px rgba(11,24,40,0.06);
+}
+
+/* ---------- Page Title ---------- */
+h4 {
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #1a1a1a;
+}
+
+/* ---------- Table wrapper ---------- */
+.table {
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--table-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-1);
+    border: 1px solid rgba(0,0,0,0.04);
+    margin-top: 16px;
+}
+
+/* ---------- Sticky Header ---------- */
+thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #fffaf1;
+    color: #000;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Yellow accent stripe */
+thead th:first-child {
+    border-left: 6px solid var(--accent-yellow);
+}
+
+/* ---------- Table Cells ---------- */
+.table td, .table th {
+    padding: 14px 12px;
+    vertical-align: middle;
+    border: none;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Zebra effect */
+.table tbody tr:nth-child(odd) td {
+    background: rgba(245,245,245,0.55);
+}
+
+/* Hover lift */
+.table tbody tr {
+    transition: 0.18s ease;
+}
+.table tbody tr:hover {
+    transform: translateY(-2px);
+    background: rgba(255,252,238,0.95);
+    box-shadow: 0 6px 18px rgba(10,20,30,0.06);
+}
+
+/* Small helper for long text (skills) */
+.skill-text {
+    display: inline-block;
+    max-width: 320px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--dark-text);
+    font-size: 14px;
+}
+
+/* Empty message */
+.table tbody .text-muted {
+    color: var(--muted) !important;
+    padding: 28px 12px;
+}
+
+/* ---------- Buttons ---------- */
+.btn-sm {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.btn-success {
+    background: linear-gradient(180deg,#22b35a,#14984b) !important;
+    border: none !important;
+}
+
+.btn-danger {
+    background: linear-gradient(180deg,#ff6b6b,#e94b4b) !important;
+    border: none !important;
+}
+
+/* Pagination helper (simple) */
+.page-link { display:inline-block; padding:6px 10px; border-radius:8px; text-decoration:none; color:var(--dark-text); }
+.page-item-disabled { opacity:0.5; pointer-events:none; }
+.page-item-active { background:var(--accent-yellow); color:#111; font-weight:700; padding:6px 12px; border-radius:6px; }
+
+/* ---------- Mobile Responsive ---------- */
+@media(max-width: 900px){
+    thead { display:none; }
+
+    .table, .table tbody, .table tr, .table td {
+        display: block;
+        width: 100%;
+    }
+
+    .table tr {
+        margin-bottom: 14px;
+        background: #fff;
+        border-radius: 10px;
+        padding: 12px;
+        box-shadow: 0 8px 20px rgba(10,20,30,0.04);
+    }
+
+    .table td {
+        padding: 10px 14px;
+        border-bottom: 1px dashed rgba(0,0,0,0.06);
+    }
+
+    .table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        display: block;
+        color: var(--muted);
+        margin-bottom: 4px;
+    }
+
+    .table td:last-child {
+        border-bottom: none;
+    }
+
+    /* make skill text wrap on very small screens */
+    .skill-text { max-width: 100%; white-space: normal; }
+}
+</style>
+
+<h4>All Job Seekers</h4>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>Contact</th>
+            <th>Highest Qualification</th>
+            <th>Experience</th>
+            <th>Skills</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for u in all_js %}
+        <tr>
+            <td data-label="Name">{{ u.user_name }}</td>
+            <td data-label="Email">{{ u.user_email }}</td>
+            <td data-label="Age">{{ u.user_age|default:"—" }}</td>
+            <td data-label="Contact">{{ u.user_contact|default:"—" }}</td>
+
+            <td data-label="Highest Qualification">
+                {{ u.highest_qualification|default:"—" }}
+            </td>
+
+            <td data-label="Experience">
+                {{ u.experience_type|default:"—" }}
+            </td>
+
+            <td data-label="Skills">
+                {% if u.skills %}
+                    <span class="skill-text" title="{{ u.skills }}">{{ u.skills }}</span>
+                {% else %}
+                    <span class="small-muted">—</span>
+                {% endif %}
+            </td>
+
+            <td data-label="Status">
+                {% if u.User_Status == "approved" %}
+                    <span class="badge bg-success">Approved</span>
+                {% elif u.User_Status == "pending" %}
+                    <span class="badge bg-warning">Pending</span>
+                {% elif u.User_Status == "rejected" %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% else %}
+                    <span class="badge bg-secondary">{{ u.User_Status }}</span>
+                {% endif %}
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="8" class="text-center text-muted">No job seekers found</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{# --- Pagination for all_js (page_obj comes from your view) --- #}
+{% if page_obj and page_obj.has_other_pages %}
+<div style="margin-top:20px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" class="page-link">« Prev</a>
+    {% else %}
+        <span class="page-link page-item-disabled">« Prev</span>
+    {% endif %}
+
+    {% for page in page_obj.paginator.page_range %}
+        {% if page == page_obj.number %}
+            <span class="page-item-active">{{ page }}</span>
+        {% else %}
+            <a href="?page={{ page }}" class="page-link">{{ page }}</a>
+        {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="page-link">Next »</a>
+    {% else %}
+        <span class="page-link page-item-disabled">Next »</span>
+    {% endif %}
+
+</div>
+{% endif %}
+
+
+{% endblock %}
