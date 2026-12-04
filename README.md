@@ -247,8 +247,6 @@ Open the local development URL displayed in the terminal.
 
 **Note:** The exact dependency list, environment variable names, database configuration, smart contract deployment details, and other project-specific settings should be followed from the source code.
 
-To display screenshots directly in this README on GitHub, add the actual image files to a repository folder such as `screenshots/` and reference their paths using Markdown image syntax.
-
 ## 🔐 Security Considerations
 
 - Keep API keys and private credentials secure.
