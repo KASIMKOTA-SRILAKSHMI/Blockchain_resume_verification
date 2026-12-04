@@ -1,8 +1,26 @@
-.env 
-env/ 
-__pycache__/ 
-*.pyc 
-*.sqlite3 
-media/ 
-Screenshots\ and\ Recording/ 
-*.mp4 
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Virtual environments
+venv/
+env/
+myenv/
+.venv/
+
+# Database
+*.sqlite3
+
+# Django
+media/
+staticfiles/
+
+# Recordings
+Screenshots and Recording/
+*.mp4
